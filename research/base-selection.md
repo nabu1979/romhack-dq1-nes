@@ -1,8 +1,10 @@
 # FC版／NES版 ベースROM選定の技術調査
 
+> 採用後の更新（2026-11-06）: ユーザーの「採用するので最後ま進めよ」により、日本FC版ベースと必要な拡張・Mapper変更を採用。実装・現在の検証範囲は [README](../README.md) と [実装記録](../docs/implementation.md) を参照。以下の未決定・判断待ち・未着手という記述は採用前の調査履歴です。
+
 - 調査日：2026-11-06
 - 関連：[#1 ベースROM選定](https://github.com/nabu1979/romhack-dq1-nes/issues/1)
-- 状態：**公開情報・NES逆アセンブルの一次調査および両地域版ROMの一部実データ照合まで実施。FC側のコード位置・容量・実装方式の確定は未完了。2026-11-06にユーザー指示で作業停止**
+- 状態：**作業再開。最新の実ROM解析・実行検証・選定判断は [判断資料](decision-gate.md) を参照。本書の6〜7節は引き継ぎ時点の履歴であり、現在の停止指示ではない。**
 - 決定：**未決定**。本書はベース選定のための判断材料であり、改造開始の承認ではない。
 
 ## 1. 目的と変更範囲
@@ -137,3 +139,4 @@
 [S15]: https://gcgx.games/dq1/lv.html
 [S16]: https://guides.gamercorner.net/dw/levels/
 [S17]: https://github.com/nmikstas/dragon-warrior-disassembly/blob/ebe6a13da77a3593c67300f54d95ed49c23effc2/source_files/Bank01.asm
+

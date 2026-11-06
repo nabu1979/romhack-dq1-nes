@@ -1,0 +1,220 @@
+{
+  "method": "Direct byte inspection; all file offsets include the 16-byte iNES header.",
+  "roms": {
+    "Japan": {
+      "file": {
+        "bytes": 65552,
+        "sha1": "17aa26ecd1197a2cd2b5f02d71aec3342b229d25",
+        "crc32": "c72e2739"
+      },
+      "payload": {
+        "bytes": 65536,
+        "sha1": "4e72277dc2ab3b70b29086c0664014caf6e16cb2",
+        "crc32": "88053d25"
+      },
+      "prg": {
+        "bytes": 32768,
+        "sha1": "21cd6a7e0f8dd6a06b766671a7b70f83e4b55f25",
+        "crc32": "84efd927"
+      },
+      "chr": {
+        "bytes": 32768,
+        "sha1": "0e27fb2e69fb651b834252890e7f264903bc5069",
+        "crc32": "62ce72f9"
+      }
+    },
+    "USA Rev 1": {
+      "file": {
+        "bytes": 81936,
+        "sha1": "1ecc63aaac50a9612eaa8b69143858c3e48dd0ae",
+        "crc32": "d4d5f5d7"
+      },
+      "payload": {
+        "bytes": 81920,
+        "sha1": "240e445ab95c3a5afbef63e9239eacc9f9fe1e19",
+        "crc32": "2545214c"
+      },
+      "prg": {
+        "bytes": 65536,
+        "sha1": "45aa2fb747acadfcf1d46942bb3dffb674766647",
+        "crc32": "c38b1aae"
+      },
+      "chr": {
+        "bytes": 16384,
+        "sha1": "49a61331603be85167ee366dfc42e65dc1ac14e5",
+        "crc32": "6f6acad9"
+      }
+    }
+  },
+  "comparison": {
+    "level_threshold_differences": [
+      {
+        "level": 17,
+        "jp": 17000,
+        "us": 16000
+      },
+      {
+        "level": 18,
+        "jp": 21000,
+        "us": 19000
+      },
+      {
+        "level": 19,
+        "jp": 25000,
+        "us": 22000
+      },
+      {
+        "level": 20,
+        "jp": 29000,
+        "us": 26000
+      },
+      {
+        "level": 21,
+        "jp": 33000,
+        "us": 30000
+      },
+      {
+        "level": 22,
+        "jp": 37000,
+        "us": 34000
+      },
+      {
+        "level": 23,
+        "jp": 41000,
+        "us": 38000
+      },
+      {
+        "level": 24,
+        "jp": 45000,
+        "us": 42000
+      },
+      {
+        "level": 25,
+        "jp": 49000,
+        "us": 46000
+      },
+      {
+        "level": 26,
+        "jp": 53000,
+        "us": 50000
+      },
+      {
+        "level": 27,
+        "jp": 57000,
+        "us": 54000
+      },
+      {
+        "level": 28,
+        "jp": 61000,
+        "us": 58000
+      },
+      {
+        "level": 29,
+        "jp": 65000,
+        "us": 62000
+      }
+    ],
+    "base_stats_180_bytes_equal": true,
+    "enemy_table_640_bytes_equal": true,
+    "sprite_table_bytes": {
+      "jp": 256,
+      "us": 1024
+    },
+    "sprite_tile_ids": {
+      "jp": 45,
+      "us": 253
+    },
+    "credits": {
+      "jp": {
+        "file_start": "0xd710",
+        "file_end_exclusive": "0xdacc",
+        "bytes": 956,
+        "records": 72,
+        "pages": 16
+      },
+      "us": {
+        "file_start": "0x549d",
+        "file_end_exclusive": "0x595f",
+        "bytes": 1218,
+        "records": 85,
+        "pages": 19
+      }
+    },
+    "caution": "Table equality does not establish equality of battle calculations."
+  },
+  "selected_exact_prg_matches": [
+    {
+      "jp_file_offset": "0x10",
+      "us_file_offset": "0x1957",
+      "bytes": 157,
+      "sha1": "a28477f32ffbba6f6a2cdbedbc735227d95c77a8"
+    },
+    {
+      "jp_file_offset": "0x136",
+      "us_file_offset": "0xf50a",
+      "bytes": 185,
+      "sha1": "4157d151eb457f7d359a1fda0cbd3fdae0ccd982"
+    },
+    {
+      "jp_file_offset": "0x799",
+      "us_file_offset": "0x1c9f",
+      "bytes": 206,
+      "sha1": "8cc5c43375fb7b05a600d510526ff7cca285dd59"
+    },
+    {
+      "jp_file_offset": "0xa1c",
+      "us_file_offset": "0xf23d",
+      "bytes": 302,
+      "sha1": "882c26aa90ef3562b2344823da2802d9600e4870"
+    },
+    {
+      "jp_file_offset": "0xb4a",
+      "us_file_offset": "0x1d6d",
+      "bytes": 2294,
+      "sha1": "d8cc17f0d68f0e25da1a756791f40e4a7bce0742"
+    },
+    {
+      "jp_file_offset": "0x15c3",
+      "us_file_offset": "0xbd",
+      "bytes": 4741,
+      "sha1": "5e054f067d2e023f6e97342fadc122d0eab807f9"
+    },
+    {
+      "jp_file_offset": "0x749b",
+      "us_file_offset": "0x4214",
+      "bytes": 147,
+      "sha1": "ef138a03206f36e895e109f0031ac6a6577d5312"
+    },
+    {
+      "jp_file_offset": "0x75fc",
+      "us_file_offset": "0x4375",
+      "bytes": 294,
+      "sha1": "92f7c54a47f4d34bb0189efa3f802d852d76e4ce"
+    },
+    {
+      "jp_file_offset": "0x7851",
+      "us_file_offset": "0x45ca",
+      "bytes": 335,
+      "sha1": "df4fa64574254261c6555537e97eb3554a6bc022"
+    },
+    {
+      "jp_file_offset": "0x7c95",
+      "us_file_offset": "0x4a0e",
+      "bytes": 171,
+      "sha1": "a40f805f648d49ab626a6caaadcc117a775b3477"
+    },
+    {
+      "jp_file_offset": "0x7d6e",
+      "us_file_offset": "0x4ae7",
+      "bytes": 137,
+      "sha1": "a22bb3bb660676c877bcdc1a5f8e248896410f0b"
+    },
+    {
+      "jp_file_offset": "0x7ecc",
+      "us_file_offset": "0x4c45",
+      "bytes": 285,
+      "sha1": "c786e86aa975a86e8856d6f1053bff2dce14b94d"
+    }
+  ],
+  "match_limit": "Selected non-overlapping JP matches of at least 128 bytes; not a complete relocation map or proof of interchangeable routines."
+}
