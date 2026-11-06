@@ -1,0 +1,24 @@
+{
+  "frames": 6939,
+  "opening": {
+    "map": 5,
+    "x": 3,
+    "y": 4
+  },
+  "normal_input": "four directions, blocked movement, king dialogue without direction menu, NPC facing",
+  "hero_oam_cases": 64,
+  "follower_corner_path_pixels": 64,
+  "original_chr_banks": 4,
+  "debug_entries": [
+    "stairs map 5 to 4",
+    "slime battle",
+    "staff roll (2400 frames)"
+  ],
+  "limits": "JSNES only; debugger entries are not a complete playthrough or hardware validation.",
+  "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
+  "output_sha1": "129cd87799f57aa4db7f25e3e44982ae15993493",
+  "python_tests_passed": 11,
+  "ips_roundtrip": true,
+  "original_chr_identical": true,
+  "prg_outside_declared_changes_identical": true
+}

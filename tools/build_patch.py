@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Build the FC four-direction hack from two user-supplied, verified ROMs.
+
+No ROM or third-party asset is embedded in this source. Python 3.10+ only.
+The generated ROM is private local output. Distribute the IPS patch instead.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JP_SHA1 = '17aa26ecd1197a2cd2b5f02d71aec3342b229d25'
+US_SHA1 = '1ecc63aaac50a9612eaa8b69143858c3e48dd0ae'
+
+# Deliberately small assembler for the documented source files. Unknown
+# instructions, duplicate labels, or out-of-range branches are hard errors.
+OP = {
+    'LDA': {'imm':0xA9,'zp':0xA5,'zpx':0xB5,'abs':0xAD,'abx':0xBD,'aby':0xB9},
+    'LDX': {'imm':0xA2,'zp':0xA6,'abs':0xAE}, 'LDY': {'imm':0xA0,'zp':0xA4},
+    'STA': {'zp':0x85,'abs':0x8D,'abx':0x9D,'aby':0x99,'iny':0x91},
+    'STX': {'zp':0x86}, 'AND': {'imm':0x29}, 'ORA': {'imm':0x09,'abs':0x0D},
+    'EOR': {'imm':0x49}, 'CPX': {'imm':0xE0}, 'CMP': {'imm':0xC9,'zp':0xC5,'abs':0xCD}, 'BIT': {'abs':0x2C},
+    'ASL': {'acc':0x0A}, 'LSR': {'acc':0x4A}, 'INC': {'zp':0xE6,'abs':0xEE}, 'DEC': {'abs':0xCE}, 'ADC': {'imm':0x69}, 'SBC': {'imm':0xE9,'zp':0xE5,'abs':0xED},
+    'JMP': {'abs':0x4C}, 'JSR': {'abs':0x20},
+    'BNE': {'rel':0xD0}, 'BEQ': {'rel':0xF0}, 'BMI': {'rel':0x30}, 'BCC': {'rel':0x90}, 'BCS': {'rel':0xB0}, 'BPL': {'rel':0x10},
+    'RTS': {'imp':0x60}, 'PHA': {'imp':0x48}, 'PLA': {'imp':0x68},
+    'PHP': {'imp':0x08}, 'PLP': {'imp':0x28}, 'TXA': {'imp':0x8A},
+    'TYA': {'imp':0x98}, 'TAX': {'imp':0xAA}, 'TAY': {'imp':0xA8},
+    'TSX': {'imp':0xBA}, 'DEX': {'imp':0xCA}, 'INY': {'imp':0xC8}, 'INX': {'imp':0xE8}, 'CLC': {'imp':0x18}, 'SEC': {'imp':0x38},
+}
+
+def assemble(source, origin):
+    labels, instructions, pc = {}, [], origin
+    for number, line in enumerate(source.splitlines(), 1):
+        line = line.split(';')[0].strip()
+        if not line:
+            continue
+        if line.endswith(':'):
+            name = line[:-1]
+            if name in labels:
+                raise ValueError(f'Duplicate label {name}')
+            labels[name] = pc
+            continue
+        parts = line.split(None, 1)
+        mnemonic = parts[0].upper()
+        operand = parts[1].replace(' ', '') if len(parts) > 1 else ''
+        if mnemonic not in OP:
+            raise ValueError(f'Unknown instruction on line {number}: {line}')
+        if 'rel' in OP[mnemonic]:
+            mode, value = 'rel', operand
+        elif not operand:
+            mode, value = 'imp', ''
+        elif operand == 'A':
+            mode, value = 'acc', ''
+        elif operand.startswith('#'):
+            mode, value = 'imm', operand[1:]
+        elif operand.startswith('(') and operand.endswith('),Y'):
+            mode, value = 'iny', operand[1:-3]
+        else:
+            suffix = operand[-2:] if operand.endswith((',X', ',Y')) else ''
+            value = operand[:-2] if suffix else operand
+            short = bool(re.fullmatch(r'\$[0-9A-Fa-f]{1,2}', value))
+            mode = ('zp' if short else 'abs') if not suffix else (
+                ('zpx' if suffix == ',X' else 'zpy') if short else
+                ('abx' if suffix == ',X' else 'aby'))
+        if mode not in OP[mnemonic]:
+            raise ValueError(f'Unsupported address mode on line {number}: {line}')
+        size = 1 if mode in ('imp','acc') else 3 if mode in ('abs','abx','aby') else 2
+        instructions.append((pc, mnemonic, mode, value, size))
+        pc += size
+    result = bytearray()
+    for pc, mnemonic, mode, value, size in instructions:
+        result.append(OP[mnemonic][mode])
+        if size == 1:
+            continue
+        v = int(value[1:], 16) if value.startswith('$') else labels[value]
+        if mode == 'rel':
+            v -= pc + 2
+            if not -128 <= v <= 127:
+                raise ValueError(f'Branch out of range at {pc:04X}')
+            v &= 255
+        if not 0 <= v < 256 ** (size - 1):
+            raise ValueError(f'Operand out of range at {pc:04X}')
+        result.extend(v.to_bytes(size - 1, 'little'))
+    return bytes(result), labels
+
+def read_verified(path, digest):
+    data = Path(path).read_bytes()
+    if hashlib.sha1(data).hexdigest() != digest:
+        raise ValueError(f'Unsupported ROM or header: {path}; expected SHA-1 {digest}')
+    return data
+
+def make_ips(original, modified):
+    out = bytearray(b'PATCH')
+    pos = 0
+    while pos < len(modified):
+        if pos < len(original) and original[pos] == modified[pos]:
+            pos += 1
+            continue
+        start = pos
+        while pos < len(modified) and pos - start < 65535:
+            if pos < len(original) and original[pos] == modified[pos]:
+                break
+            pos += 1
+        if start == 0x454F46:
+            raise ValueError('IPS reserved record offset')
+        out.extend(start.to_bytes(3, 'big'))
+        out.extend((pos-start).to_bytes(2, 'big'))
+        out.extend(modified[start:pos])
+    return bytes(out + b'EOF')
+
+def build(jp, us):
+    if hashlib.sha1(jp).hexdigest() != JP_SHA1 or hashlib.sha1(us).hexdigest() != US_SHA1:
+        raise ValueError('Input ROM checksum mismatch')
+    boot, boot_labels = assemble((ROOT/'src/bootstrap.asm').read_text(), 0xA838)
+    code, labels = assemble((ROOT/'src/runtime.asm').read_text(), 0x6000)
+    if len(boot) > 256 or len(code) > 0x7F0:
+        raise ValueError('Injected code exceeds reserved space')
+    out = bytearray(jp)
+    out[5] = 8                       # 64 KiB CHR ROM
+    out[6] = 0x11                    # MMC1, vertical, no battery
+    out[8] = 1                       # 8 KiB volatile PRG RAM
+    original_table = jp[0x2848:0x2948]
+    out[0x2848:0x2948] = boot.ljust(256, b'\xEA')
+    hooks = []
+    def patch(cpu, expected, replacement, reason):
+        offset = cpu - 0x8000 + 16
+        expected = bytes.fromhex(expected)
+        if bytes(out[offset:offset+len(expected)]) != expected:
+            raise ValueError(f'Hook signature mismatch at {cpu:04X}')
+        if len(expected) != len(replacement):
+            raise ValueError('Hook length mismatch')
+        out[offset:offset+len(expected)] = replacement
+        hooks.append({'cpu':f'{cpu:04X}', 'bytes':len(expected), 'purpose':reason})
+    def call(name):
+        return b'\x20' + labels[name].to_bytes(2, 'little')
+    patch(0xC79E,'a9 88 8d 00 20',b'\x20'+boot_labels['start'].to_bytes(2,'little')+b'\xea\xea','MMC1 boot and helper load')
+    for address, original in [(0xC495,'8d 94 c4'),(0xC5F3,'8d f2 c5'),(0xC5F9,'8d f8 c5'),(0xC5FF,'8d fe c5'),(0xC605,'8d 04 c6'),(0xEE73,'8d 72 ee')]:
+        patch(address, original, call('mapper'), 'CNROM to MMC1 CHR selection')
+    for address in [0xC5EB,0xC7FA]:
+        patch(address,'20 f1 c5',call('render_bank'),'Restore gameplay graphics separately from raw CHR reads')
+    for address, original, name in [(0xC94E,'20 05 b7','up'),(0xC95D,'20 d9 b5','down'),(0xC96C,'20 4d b5','left'),(0xC979,'20 56 b4','right')]:
+        patch(address,original,call(name),'Remember direction before movement/collision')
+    for address in [0xB949,0xB951]:
+        patch(address,'bd 38 a8',call('hero_read'),'Hero directional tile/attribute lookup')
+    patch(0xBBD4,'a4 4e 86 4e a6 3c',call('npc_setup')+b'\xea'*3,'Read NPC direction before OAM rendering')
+    patch(0xBBFC,'bd 38 a8',call('npc_tile'),'NPC directional tile lookup')
+    patch(0xBC02,'bd 39 a8',call('npc_attr'),'NPC directional attribute lookup')
+    patch(0xCE16,'20 cc bf 05 c9 ff d0 03 4c 87 cd',b'\xad\xf0\x67'+b'\xea'*8,'Talk in held direction without selection window')
+    patch(0xCEF4,'4c 01 cf',b'\x4c'+labels['face_npc'].to_bytes(2,'little'),'Turn the addressed NPC toward the hero')
+    patch(0xB901,'a5 df',b'\xa9\x00','Draw equipped hero normally while princess follows')
+    patch(0xBB02,'a9 10',b'\xa9\x20','Reserve four OAM sprites for princess follower')
+    patch(0xBC47,'a5 4f 29 0f',call('follower')+b'\xea','Update path history and render princess after NPCs')
+    # All four original CHR banks remain byte-identical.
+    graphics = jp[0x8010:0x9010] + us[0x12010:0x13010]
+    helper = bytearray(8192)
+    helper[:len(code)] = code
+    helper[0x1000:0x1400] = us[0x1344:0x1744]
+    helper[0x1400:0x1500] = original_table
+    out.extend(graphics + helper + bytes(16384))
+    assert len(out) == 16 + 32768 + 65536
+    assert out[0x8010:0x10010] == jp[0x8010:0x10010]
+    manifest = {'base_sha1':JP_SHA1,'donor_sha1':US_SHA1,'mapper':1,
+                'prg_bytes':32768,'chr_bytes':65536,'work_ram_bytes':8192,
+                'battery':False,'bootstrap_bytes':len(boot),'runtime_bytes':len(code),
+                'symbols':{k:f'{v:04X}' for k,v in labels.items()},'hooks':hooks,
+                'output_sha1':hashlib.sha1(out).hexdigest()}
+    return bytes(out), manifest
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('japan', type=Path)
+    parser.add_argument('usa_rev1', type=Path)
+    parser.add_argument('--rom-out', type=Path, default=ROOT/'build/dq1-four-directions.nes')
+    parser.add_argument('--ips-out', type=Path, default=ROOT/'build/dq1-four-directions.ips')
+    parser.add_argument('--manifest-out', type=Path, default=ROOT/'build/manifest.json')
+    args = parser.parse_args()
+    inputs = {args.japan.resolve(), args.usa_rev1.resolve()}
+    outputs = [args.rom_out, args.ips_out, args.manifest_out]
+    if len({p.resolve() for p in outputs}) != 3 or any(p.resolve() in inputs for p in outputs):
+        parser.error('Output paths must be distinct and must not overwrite input ROMs')
+    jp = read_verified(args.japan, JP_SHA1)
+    us = read_verified(args.usa_rev1, US_SHA1)
+    result, manifest = build(jp, us)
+    for path in outputs:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    args.rom_out.write_bytes(result)
+    args.ips_out.write_bytes(make_ips(jp,result))
+    args.manifest_out.write_text(json.dumps(manifest,indent=2)+'\n')
+    print(json.dumps(manifest,indent=2))
+
+if __name__ == '__main__':
+    main()

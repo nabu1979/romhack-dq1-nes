@@ -1,0 +1,189 @@
+{
+  "base_sha1": "17aa26ecd1197a2cd2b5f02d71aec3342b229d25",
+  "donor_sha1": "1ecc63aaac50a9612eaa8b69143858c3e48dd0ae",
+  "mapper": 1,
+  "prg_bytes": 32768,
+  "chr_bytes": 65536,
+  "work_ram_bytes": 8192,
+  "battery": false,
+  "bootstrap_bytes": 101,
+  "runtime_bytes": 877,
+  "symbols": {
+    "mapper": "6000",
+    "selected": "600A",
+    "serial": "600D",
+    "render_bank": "6019",
+    "render_original": "6022",
+    "up": "6027",
+    "down": "6031",
+    "left": "603B",
+    "right": "6045",
+    "npc_setup": "604F",
+    "hero_read": "6062",
+    "hero_up": "6077",
+    "hero_right": "607B",
+    "hero_down": "607F",
+    "hero_original": "6083",
+    "npc_tile": "6087",
+    "npc_tile_up": "609C",
+    "npc_tile_right": "60A0",
+    "npc_tile_down": "60A4",
+    "npc_tile_original": "60A8",
+    "npc_attr": "60AC",
+    "npc_attr_up": "60C1",
+    "npc_attr_right": "60C5",
+    "npc_attr_down": "60C9",
+    "npc_attr_original": "60CD",
+    "face_npc": "60D1",
+    "follower": "60FE",
+    "follower_field": "612A",
+    "follower_active": "6136",
+    "follower_delta_ok": "616C",
+    "follower_y": "6184",
+    "follower_y_moved": "618C",
+    "follower_reset": "6194",
+    "follower_fill": "61BF",
+    "follower_right": "61C8",
+    "follower_left": "61D3",
+    "follower_down": "61DE",
+    "follower_up": "61E9",
+    "follower_negative": "61F1",
+    "follower_count": "61F6",
+    "follower_step": "61F9",
+    "follower_left_low": "621B",
+    "follower_step_up": "6221",
+    "follower_up_low": "6229",
+    "follower_step_right": "622F",
+    "follower_step_down": "623A",
+    "follower_step_end": "6242",
+    "follower_draw": "6247",
+    "follower_hide": "62AE",
+    "follower_exit": "62BC",
+    "follower_x_plus": "62E4",
+    "follower_emit": "62EE",
+    "follower_store": "630D",
+    "follower_valid_delta": "6348",
+    "follower_validate_axis": "634A",
+    "follower_validate_positive": "635D",
+    "follower_validate_next": "6364",
+    "follower_invalid": "636B"
+  },
+  "hooks": [
+    {
+      "cpu": "C79E",
+      "bytes": 5,
+      "purpose": "MMC1 boot and helper load"
+    },
+    {
+      "cpu": "C495",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "C5F3",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "C5F9",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "C5FF",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "C605",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "EE73",
+      "bytes": 3,
+      "purpose": "CNROM to MMC1 CHR selection"
+    },
+    {
+      "cpu": "C5EB",
+      "bytes": 3,
+      "purpose": "Restore gameplay graphics separately from raw CHR reads"
+    },
+    {
+      "cpu": "C7FA",
+      "bytes": 3,
+      "purpose": "Restore gameplay graphics separately from raw CHR reads"
+    },
+    {
+      "cpu": "C94E",
+      "bytes": 3,
+      "purpose": "Remember direction before movement/collision"
+    },
+    {
+      "cpu": "C95D",
+      "bytes": 3,
+      "purpose": "Remember direction before movement/collision"
+    },
+    {
+      "cpu": "C96C",
+      "bytes": 3,
+      "purpose": "Remember direction before movement/collision"
+    },
+    {
+      "cpu": "C979",
+      "bytes": 3,
+      "purpose": "Remember direction before movement/collision"
+    },
+    {
+      "cpu": "B949",
+      "bytes": 3,
+      "purpose": "Hero directional tile/attribute lookup"
+    },
+    {
+      "cpu": "B951",
+      "bytes": 3,
+      "purpose": "Hero directional tile/attribute lookup"
+    },
+    {
+      "cpu": "BBD4",
+      "bytes": 6,
+      "purpose": "Read NPC direction before OAM rendering"
+    },
+    {
+      "cpu": "BBFC",
+      "bytes": 3,
+      "purpose": "NPC directional tile lookup"
+    },
+    {
+      "cpu": "BC02",
+      "bytes": 3,
+      "purpose": "NPC directional attribute lookup"
+    },
+    {
+      "cpu": "CE16",
+      "bytes": 11,
+      "purpose": "Talk in held direction without selection window"
+    },
+    {
+      "cpu": "CEF4",
+      "bytes": 3,
+      "purpose": "Turn the addressed NPC toward the hero"
+    },
+    {
+      "cpu": "B901",
+      "bytes": 2,
+      "purpose": "Draw equipped hero normally while princess follows"
+    },
+    {
+      "cpu": "BB02",
+      "bytes": 2,
+      "purpose": "Reserve four OAM sprites for princess follower"
+    },
+    {
+      "cpu": "BC47",
+      "bytes": 4,
+      "purpose": "Update path history and render princess after NPCs"
+    }
+  ],
+  "output_sha1": "129cd87799f57aa4db7f25e3e44982ae15993493"
+}
