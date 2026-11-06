@@ -1,0 +1,48 @@
+"""Read-only comparisons for the exact ROM payloads documented in Issue #1.
+Usage: python tools/compare_roms.py JAPAN.nes USA_REV1.nes
+No ROM bytes are written to disk.
+"""
+import argparse
+import hashlib
+import json
+import struct
+from pathlib import Path
+
+def read_rom(path, expected):
+    data = Path(path).read_bytes()
+    if len(data) < 16 or data[:4] != b"NES\x1a":
+        raise ValueError("Expected iNES file")
+    if data[6] & 4:
+        raise ValueError("Trainer not supported")
+    if data[7] & 12:
+        raise ValueError("Expected legacy iNES format")
+    size = 16 + data[4] * 16384 + data[5] * 8192
+    if len(data) != size:
+        raise ValueError("ROM length disagrees with header")
+    if hashlib.sha1(data[16:]).hexdigest() != expected:
+        raise ValueError("Unsupported ROM payload/revision")
+    return data
+
+def compare(jp, us):
+    jlevels = struct.unpack_from("<30H", jp, 0xAC)
+    ulevels = struct.unpack_from("<30H", us, 0xF36B)
+    return {
+        "level_threshold_differences": [
+            {"level": i + 1, "jp": a, "us": b}
+            for i, (a, b) in enumerate(zip(jlevels, ulevels)) if a != b
+        ],
+        "base_stats_180_bytes_equal":
+            jp[0xBF10:0xBFC4] == us[0x60DD:0x6191],
+        "enemy_candidate_640_bytes_equal":
+            jp[0xF24C:0xF4CC] == us[0x5E5B:0x60DB],
+        "caution": "Enemy candidate is in JP CHR; its runtime use is not yet established.",
+    }
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("japan")
+    parser.add_argument("usa_rev1")
+    args = parser.parse_args()
+    jp = read_rom(args.japan, "4e72277dc2ab3b70b29086c0664014caf6e16cb2")
+    us = read_rom(args.usa_rev1, "240e445ab95c3a5afbef63e9239eacc9f9fe1e19")
+    print(json.dumps(compare(jp, us), indent=2))
