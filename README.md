@@ -8,6 +8,16 @@
 
 フィールドで正面向きに戻る不具合と、姫の横向きが歩行コマで反転する不具合を修正済みです。旧版のステートセーブを使わず、修正版を再起動してください。
 
+コマンドは次の2列×3行へ整理しました。「しらべる」で宝箱も取得します。「とる」「かいだん」はメニューから削除し、階段へ歩いて入ると自動でフロアを移動します。移動先では勝手に戻らず、一度離れて入り直すと再使用できます。ゲーム開始時は王のいる上方向を向きます。
+
+| 左列 | 右列 |
+| --- | --- |
+| はなす | じゅもん |
+| しらべる | どうぐ |
+| とびら | つよさ |
+
+[メニュー改修と検証](docs/command-menu.md) · [階段自動移動と検証](docs/auto-stairs.md)
+
 ## ビルド
 
 Python 3.10 以降と、次の iNES ヘッダ付き ROM を手元に用意します。別リビジョン・異なるヘッダは誤適用防止のため拒否します。
@@ -39,6 +49,9 @@ python3 tools/build_patch.py /path/to/Japan.nes /path/to/USA-Rev1.nes
 ```sh
 python3 -m unittest discover -s tests -v
 node tools/test_patch.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_stairs.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_menu.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_stair_routes.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 ```
 
 JSNES の固定リビジョンは `b8a45d088e922b6abcd87c4eb1b7237919e9d3d2`。検証範囲と実機・通しプレイ等の未確認範囲は [実装・検証記録](docs/implementation.md) を参照してください。ROM 本体・抽出素材・エミュレータ状態はリポジトリに含めません。

@@ -156,6 +156,21 @@ def build(jp, us):
     patch(0xB901,'a5 df',b'\xa9\x00','Draw equipped hero normally while princess follows')
     patch(0xBB02,'a9 10',b'\xa9\x20','Reserve four OAM sprites for princess follower')
     patch(0xBC47,'a5 4f 29 0f',call('follower')+b'\xea','Update path history and render princess after NPCs')
+    patch(0xCBC8,'a5 3c 85 e0',call('auto_stairs')+b'\xea','Use existing stairs handler only after successful walking entry')
+    patch(0xCD91,'a5 d7 c9 01',call('menu_selection')+b'\xea','Map six cursor positions to original command handlers')
+    patch(0xCDF0,'4c ee de',b'\x4c'+labels['search_or_take'].to_bytes(2,'little'),'Search unopened chests with the original TAKE routine')
+    patch(0x829A,'0a',b'\x08','Shrink field command window and cursor bounds to three rows')
+    # Reuse the original field-menu template and Japanese character encoding.
+    # $F8 is a dakuten modifier and does not occupy another character column.
+    old_menu = jp[0x44F:0x4AB]
+    parts = old_menu.split(b'\xff')
+    new_rows = [
+        '3c 5f 23 1e 16 5f 5f 5f 15 f8 3a 2c 37 5f 5b', # talk / spell
+        '3c 5f 15 30 26 f8 32 5f 5f 1d f8 0c 11 f8 5f 5f 5b', # search / item
+        '3c 5f 1d 24 f8 30 5f 5f 5f 1b 2f 14 5f 5f 5b', # door / status
+    ]
+    menu = b'\xff'.join(parts[:3]+[bytes.fromhex(row) for row in new_rows])+b'\xff'
+    patch(0x843F,old_menu.hex(),menu.ljust(len(old_menu),b'\xff'),'Reorder field menu to talk/spell, search/item, door/status')
     # All four original CHR banks remain byte-identical.
     graphics = jp[0x8010:0x9010] + us[0x12010:0x13010]
     helper = bytearray(8192)

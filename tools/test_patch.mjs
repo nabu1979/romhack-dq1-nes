@@ -42,6 +42,7 @@ for (let i = 0; i < 4; i++) run(press(0, 240));
 const position = () => ({ map: nes.cpu.mem[0x45], x: nes.cpu.mem[0x3a], y: nes.cpu.mem[0x3b] });
 assert.deepEqual(position(), { map: 5, x: 3, y: 4 });
 const opening = position();
+assert.equal(nes.cpu.mem[0x67f0],0,'Opening hero faces the king');
 
 
 const snapshot = JSON.stringify(nes.toJSON());
@@ -118,7 +119,7 @@ assert.equal(Math.abs(nes.cpu.mem[0x213]-128)+Math.abs(nes.cpu.mem[0x210]-111),1
 // Isolated path/OAM fixtures. Clear the window coverage buffer to expose the sprites.
 restore();
 const m=nes.cpu.mem;
-m.fill(255,0x400,0x800); m[0xdf]=1; m[0x8d]=0; m[0x4f]=1; m[0x50]=0; m[0x67f2]=0;
+m.fill(255,0x400,0x800); m[0xdf]=1; m[0x8d]=0; m[0x4f]=1; m[0x50]=0; m[0x67f2]=0; m[0x67f0]=2;
 function world(x,y) {
  m[0x90]=x&255; m[0x91]=x>>8; m[0x92]=y&255; m[0x93]=y>>8;
  m[0x3a]=x>>4; m[0x3b]=y>>4;
@@ -197,9 +198,11 @@ for(const phase of [0,8]) {
  for(let y=0;y<16;y++) for(let x=0;x<16;x++) assert.equal(left[y*16+x],right[y*16+15-x]);
 }
 for(const dir of [1,3]) assert.deepEqual(princessPixels(dir,0).slice(0,128),princessPixels(dir,8).slice(0,128));
-// Debugger placement on the existing throne-room stairs, followed by normal command input.
-restore(); nes.cpu.mem[0xdf]=1; nes.cpu.mem[0x3a]=8; nes.cpu.mem[0x3b]=8;
-run([...press(0,30),...press(5,20),...press(5,20),...press(0,240)]);
+// Debugger placement beside throne-room stairs, followed by normal walking.
+restore(); nes.cpu.mem[0xdf]=1;
+for(const a of [0x3a,0x8e,0x90])nes.cpu.mem[a]=7;
+for(const a of [0x3b,0x8f,0x92])nes.cpu.mem[a]=8;
+nes.cpu.REG_PC=0xd74a;run([180,[7,16],180]);
 assert.deepEqual(position(),{map:4,x:7,y:7});
 assert.equal(nes.cpu.mem[0x67f3],4);
 assert.deepEqual(Buffer.from(nes.ppu.vramMem.slice(0,8192)),rom.subarray(0x10010,0x12010));
@@ -211,6 +214,6 @@ assert.ok(hits.ee83 > 0);
 // Debugger-driven staff roll entry; original bank must be selected without altering RAM helper.
 restore(); nes.cpu.REG_PC=0xf191; run([2400]);
 assert.deepEqual(Buffer.from(nes.cpu.mem.slice(0x6000,0x6100)),rom.subarray(0x12010,0x12110));
-console.log(JSON.stringify({frames:frameCount,opening,normal_input:'four directions, blocked movement, king dialogue without direction menu, NPC facing',
+console.log(JSON.stringify({output_sha1:createHash('sha1').update(rom).digest('hex'),frames:frameCount,opening,opening_faces_king:true,normal_input:'four directions, blocked movement, king dialogue without direction menu, NPC facing',
  hero_oam_cases:heroCases,follower_corner_path_pixels:followerPixels,overworld_directions:4,princess_side_frames_mirror:true,original_chr_banks:4,debug_entries:['stairs map 5 to 4','slime battle','staff roll (2400 frames)'],
  limits:'JSNES only; debugger entries are not a complete playthrough or hardware validation.'},null,2));

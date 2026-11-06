@@ -39,7 +39,8 @@ copy:
     BNE copy
     LDA #$08
     JSR chr
-    LDA #$02
+    ; Start facing the king above the hero in the opening throne room.
+    LDA #$00
     STA $67F0
     LDA #$00
     STA $00

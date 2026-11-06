@@ -561,3 +561,59 @@ map_reset:
     LDA #$00
     STA $6805
     JMP $B268
+
+; Only the four normal-input movement completions reach $CBC8 via $B41C.
+; Collision/idle/map-arrival paths do not. Reuse the resolved tile from $AD95,
+; including its hidden-stair discovery check. The original stairs body is untouched.
+auto_stairs:
+    LDA $3C
+    STA $E0
+    CMP #$03
+    BEQ auto_stairs_enter
+    CMP #$05
+    BEQ auto_stairs_enter
+    RTS
+
+auto_stairs_enter:
+    ; Discard only this hook's JSR return. The existing stairs/map loader must
+    ; return to the original movement caller, not resume tile hazard handling.
+    PLA
+    PLA
+    JMP $D7AF
+
+; Convert the new column-major six-item cursor index to the original dispatch.
+; [talk, search, door, spell, item, status] -> [0, 6, 3, 4, 5, 1].
+menu_selection:
+    LDA $D7
+    BEQ menu_selected
+    CMP #$01
+    BEQ menu_search
+    CMP #$05
+    BEQ menu_status
+    CLC
+    ADC #$01
+    BNE menu_selected
+menu_search:
+    LDA #$06
+    BNE menu_selected
+menu_status:
+    LDA #$01
+menu_selected:
+    STA $D7
+    CMP #$01
+    RTS
+
+; Keep both original implementations intact, including inventory-full handling
+; and all hidden discoveries. Only an unopened chest uses the TAKE routine.
+search_or_take:
+    LDA $3A
+    STA $3C
+    LDA $3B
+    STA $3E
+    JSR $AD95
+    LDA $3C
+    CMP #$0C
+    BEQ search_chest
+    JMP $DEEE
+search_chest:
+    JMP $DFCE
