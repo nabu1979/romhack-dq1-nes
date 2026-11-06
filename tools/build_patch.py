@@ -150,6 +150,9 @@ def build(jp, us):
     patch(0xBC02,'bd 39 a8',call('npc_attr'),'NPC directional attribute lookup')
     patch(0xCE16,'20 cc bf 05 c9 ff d0 03 4c 87 cd',b'\xad\xf0\x67'+b'\xea'*8,'Talk in held direction without selection window')
     patch(0xCEF4,'4c 01 cf',b'\x4c'+labels['face_npc'].to_bytes(2,'little'),'Turn the addressed NPC toward the hero')
+    patch(0xE3BD,'a5 8d 09 80',call('battle_begin')+b'\xea','Track battle entry independently of overworld NPC sentinel')
+    patch(0xEC74,'85 8d a9 02',call('battle_end')+b'\xea','Clear battle state on victory or escape')
+    patch(0xB2F8,'20 68 b2',call('map_reset'),'Clear battle state on map load or death return')
     patch(0xB901,'a5 df',b'\xa9\x00','Draw equipped hero normally while princess follows')
     patch(0xBB02,'a9 10',b'\xa9\x20','Reserve four OAM sprites for princess follower')
     patch(0xBC47,'a5 4f 29 0f',call('follower')+b'\xea','Update path history and render princess after NPCs')
@@ -157,7 +160,19 @@ def build(jp, us):
     graphics = jp[0x8010:0x9010] + us[0x12010:0x13010]
     helper = bytearray(8192)
     helper[:len(code)] = code
-    helper[0x1000:0x1400] = us[0x1344:0x1744]
+    descriptors = bytearray(us[0x1344:0x1744])
+    # The donor's princess side-facing entries are inconsistent between frames.
+    # Use its complete right-facing head for both phases, then mirror each whole
+    # right-facing metasprite for the left-facing page (including attributes).
+    head = bytes(descriptors[0x3D0:0x3D4])
+    for phase in (0, 8):
+        right = 0x1D0 + phase
+        left = 0x3D0 + phase
+        descriptors[right:right+4] = head
+        for target, source in enumerate((1, 0, 3, 2)):
+            descriptors[left+target*2] = descriptors[right+source*2]
+            descriptors[left+target*2+1] = descriptors[right+source*2+1] ^ 0x40
+    helper[0x1000:0x1400] = descriptors
     helper[0x1400:0x1500] = original_table
     out.extend(graphics + helper + bytes(16384))
     assert len(out) == 16 + 32768 + 65536
