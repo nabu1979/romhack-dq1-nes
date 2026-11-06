@@ -43,14 +43,29 @@
 4. **実装難度、変更範囲、容量制約、互換性リスク、検証負担**を両案で比較する。
 5. 調査結果をリポジトリに記録し、根拠を示して推奨案を提示する。ベースの最終決定後に実装に進む。
 
+## 調査成果
+
+- **[FC版／NES版ベース選定の調査報告](research/base-selection.md)**：両版のマッパー差、NES版の方向表示・会話処理、既存日本語化パッチ、2案の変更量・リスクを記録。
+- **[ROM情報の読み取り専用ツール](tools/nes_rom_info.py)**：個別に用意したROMのiNESヘッダ、Mapper、PRG/CHR容量、ハッシュ、北米版PRGバンク照合に対応。
+- **[ツールの単体テスト](tests/test_nes_rom_info.py)**：架空のヘッダ・データのみを使用した6件のテスト。
+
+読み取り専用ツールの利用例（Python 3.10以降）：
+
+```sh
+python3 tools/nes_rom_info.py --json /path/to/DragonQuest.nes /path/to/DragonWarrior.nes
+python3 -m unittest discover -s tests -v
+```
+
 ## 現在の状態
 
-**比較調査中。ベースROM未決定。提供された両ROMの静的解析とテーブル比較を実施。改造・実機／エミュレータ検証は未実施。**
+**ユーザーの再開指示に従って調査を継続。日本FC版を推奨し、ベースと容量・互換性の制約についてユーザー判断待ち。**
 
-- [ベースROM比較調査](docs/base-rom-investigation.md)
-- [FC側の入力・描画・会話・データ参照の静的解析](docs/fc-static-analysis.md)
-- [両ROMの比較スクリプト](tools/compare_roms.py)
+- [ベース選定と容量制約の判断資料](research/decision-gate.md)
+- [実ROMのハッシュ・数値・PRG共通範囲](research/rom-observations.json)
+- [FC側コード位置と移植方針](docs/fc-static-analysis.md)
+- [ROM識別・比較の詳細](docs/base-rom-investigation.md)
+- [元ROMでの起動・操作スモークテスト](tools/smoke_fc.mjs)
 
-日本FC版を暫定推奨。容量とRAMの確保、戦闘計算、日本語・タイトル・エンディング／スタッフロール等の実動作比較が残っており、Issue #1 は未完了。
+両ROMの基本成長・敵テーブルと必要EXPを比較し、FC版の入力・描画・会話方向UIの実行をエミュレータで確認した。スタッフロールのデータはFC16画面、NES19画面。容量/RAMの安全な確保、全戦闘処理・全文・最終イベント等の照合は残る。Issue #1 は未完了として維持する。改造ROM・パッチは作成していない。
 
-調査前の推測や二次資料の数値を、確定済みのROM解析結果として扱わない。
+通常操作の実行確認と、スタッフ表示処理のデバッガ直接起動を区別する。ベース決定前に改造実装を始めない。ゲームROMやエミュレータ状態はリポジトリへ保存しない。
