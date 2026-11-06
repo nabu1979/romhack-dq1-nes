@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 const [emulator, romPath, japanPath, usaPath] = process.argv.slice(2);
 if (!emulator || !romPath || !japanPath || !usaPath) throw new Error('Expected JSNES module, patched ROM, Japan ROM, USA Rev 1 ROM');
 const rom = fs.readFileSync(romPath);
+const followerEntry=JSON.parse(fs.readFileSync(new URL('../build/manifest.json',import.meta.url))).symbols.follower;
+const followerAddress=parseInt(followerEntry,16);
 assert.equal(rom[6] >> 4, 1);
 const { default: NES } = await import(pathToFileURL(emulator));
 const nes = new NES({ emulateSound: false });
@@ -121,37 +123,80 @@ function world(x,y) {
  m[0x90]=x&255; m[0x91]=x>>8; m[0x92]=y&255; m[0x93]=y>>8;
  m[0x3a]=x>>4; m[0x3b]=y>>4;
 }
-world(48,64); call(0x60fe);
+world(48,64); call(followerAddress);
 const path=Array.from({length:16},()=>[48,64,2]);
-let px=48,py=64, followerPixels=0;
+let px=48,py=64, followerPixels=0, lastFX=48,lastFY=64, facing=2;
 for(const [dx,dy,dir] of [[1,0,1],[0,1,2],[-1,0,3],[0,-1,0]]) {
  for(let n=0;n<16;n++) {
-  path.push([px,py,dir]); path.shift(); px+=dx; py+=dy; world(px,py); call(0x60fe);
+  path.push([px,py,dir]); path.shift(); px+=dx; py+=dy; world(px,py); call(followerAddress);
   const [fx,fy,fd]=path[0]; const cursor=m[0x67f6];
   assert.equal(m[0x6900+cursor],fx&255); assert.equal(m[0x6920+cursor],fy&255);
   assert.equal(m[0x6940+cursor],fd);
   assert.equal(m[0x213],128+fx-px); assert.equal(m[0x210],111+fy-py);
-  assert.equal(m[0x211],us[0x1344+fd*256+0xd0]);
+  if(fx!==lastFX) facing=fx>lastFX?1:3; else if(fy!==lastFY) facing=fy>lastFY?2:0;
+  assert.equal(m[0x6804],facing);
+  assert.equal(m[0x211],rom[0x13010+facing*256+0xd0]);
+  lastFX=fx;lastFY=fy;
   followerPixels++;
  }
 }
 const stopped=Buffer.from(m.slice(0x6900,0x69a0));
-for(let n=0;n<10;n++) { m[0x67f0]=n%4; call(0x60fe); }
+for(let n=0;n<10;n++) { m[0x67f0]=n%4; call(followerAddress); }
 assert.deepEqual(Buffer.from(m.slice(0x6900,0x69a0)),stopped,'Idle/blocked turns must not consume path');
 // A same-map 256-pixel warp must reinitialize, even when low coordinates match.
-world(px+256,py); call(0x60fe);
+world(px+256,py); call(followerAddress);
 assert.equal(m[0x67fe],1); assert.equal(m[0x67f6],0);
 assert.equal(m[0x6960],(px+256)>>4);
 // Map changes reset the path; normal coordinate wraps preserve it.
-m[0x45]=4; world(248,80); call(0x60fe);
-for(let x=249;x<=272;x++) { world(x,80); call(0x60fe); }
+m[0x45]=4; world(248,80); call(followerAddress);
+for(let x=249;x<=272;x++) { world(x,80); call(followerAddress); }
 assert.equal(m[0x67fe],1); assert.equal(m[0x6900+m[0x67f6]],0);
 assert.equal(m[0x6960+m[0x67f6]],16);
 // Removing the rescue flag hides the follower. Battle OAM is never overwritten.
-m[0xdf]=0; call(0x60fe); assert.equal(m[0x67f2],0);
+m[0xdf]=0; call(followerAddress); assert.equal(m[0x67f2],0);
 for(const off of [0x210,0x214,0x218,0x21c]) assert.equal(m[off],240);
-m.fill(0x88,0x210,0x220); m[0xdf]=1; m[0x8d]=0x80; call(0x60fe);
+m.fill(0x88,0x210,0x220); m[0xdf]=1; m[0x8d]=0x80; m[0x6805]=0x80; call(followerAddress);
 assert.deepEqual(Buffer.from(m.slice(0x210,0x220)),Buffer.alloc(16,0x88));
+// Real overworld state ($8D=$FF) is not battle mode. Exercise normal input.
+restore(); nes.cpu.mem[0x45]=1; nes.cpu.mem[0xdf]=1;
+for(const a of [0x3a,0x8e,0x90]) nes.cpu.mem[a]=40;
+for(const a of [0x3b,0x8f,0x92]) nes.cpu.mem[a]=43;
+nes.cpu.REG_PC=0xd74a; run([180]);
+for(const [button,dir] of [[7,1],[5,2],[6,3],[4,0]]) {
+ run([[button,16],30]); const m=nes.cpu.mem;
+ assert.equal(m[0x8d],255); assert.equal(m[0x67f0],dir); assert.equal(m[0x67f2],1);
+ assert.deepEqual(Buffer.from(nes.ppu.vramMem.slice(0,8192)),rom.subarray(0x10010,0x12010));
+ const phase=m[0x50]&8;
+ for(let q=0;q<4;q++) assert.equal(m[0x201+q*4],us[0x1344+dir*256+0x80+phase+q*2]);
+ assert.notEqual(m[0x210],240,'Follower must remain visible on the overworld');
+}
+// Overworld encounters keep $8D=$FF: verify the separate battle lifecycle.
+const overworldState=JSON.stringify(nes.toJSON());
+nes.cpu.REG_ACC=0; nes.cpu.REG_PC=0xe327; run([600]);
+assert.equal(nes.cpu.mem[0x6805]&0x80,0x80);
+assert.deepEqual(Buffer.from(nes.ppu.vramMem.slice(0,8192)),jp.subarray(0x8010,0xa010));
+// Execute the actual end-of-battle restoration (debugger entry, then normal frames).
+nes.cpu.push(0xc9); nes.cpu.push(0x00); nes.cpu.REG_PC=0xec59; run([180]);
+assert.equal(nes.cpu.mem[0x6805],0);
+assert.deepEqual(Buffer.from(nes.ppu.vramMem.slice(0,8192)),rom.subarray(0x10010,0x12010));
+nes.fromJSON(JSON.parse(overworldState));
+// Decode side-facing princess images independently and verify full-pixel mirroring.
+function princessPixels(dir,phase) {
+ const out=[];
+ for(let y=0;y<16;y++) for(let x=0;x<16;x++) {
+  const q=(y>>3)*2+(x>>3), off=0x13010+dir*256+0xd0+phase+q*2;
+  const tile=rom[off], attr=rom[off+1];
+  const tx=(attr&64)?7-(x&7):(x&7), ty=(attr&128)?7-(y&7):(y&7);
+  const p=0x11010+tile*16;
+  out.push(((rom[p+ty]>>(7-tx))&1)|(((rom[p+ty+8]>>(7-tx))&1)<<1));
+ }
+ return out;
+}
+for(const phase of [0,8]) {
+ const right=princessPixels(1,phase),left=princessPixels(3,phase);
+ for(let y=0;y<16;y++) for(let x=0;x<16;x++) assert.equal(left[y*16+x],right[y*16+15-x]);
+}
+for(const dir of [1,3]) assert.deepEqual(princessPixels(dir,0).slice(0,128),princessPixels(dir,8).slice(0,128));
 // Debugger placement on the existing throne-room stairs, followed by normal command input.
 restore(); nes.cpu.mem[0xdf]=1; nes.cpu.mem[0x3a]=8; nes.cpu.mem[0x3b]=8;
 run([...press(0,30),...press(5,20),...press(5,20),...press(0,240)]);
@@ -167,5 +212,5 @@ assert.ok(hits.ee83 > 0);
 restore(); nes.cpu.REG_PC=0xf191; run([2400]);
 assert.deepEqual(Buffer.from(nes.cpu.mem.slice(0x6000,0x6100)),rom.subarray(0x12010,0x12110));
 console.log(JSON.stringify({frames:frameCount,opening,normal_input:'four directions, blocked movement, king dialogue without direction menu, NPC facing',
- hero_oam_cases:heroCases,follower_corner_path_pixels:followerPixels,original_chr_banks:4,debug_entries:['stairs map 5 to 4','slime battle','staff roll (2400 frames)'],
+ hero_oam_cases:heroCases,follower_corner_path_pixels:followerPixels,overworld_directions:4,princess_side_frames_mirror:true,original_chr_banks:4,debug_entries:['stairs map 5 to 4','slime battle','staff roll (2400 frames)'],
  limits:'JSNES only; debugger entries are not a complete playthrough or hardware validation.'},null,2));

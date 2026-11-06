@@ -1,5 +1,5 @@
 {
-  "frames": 6939,
+  "frames": 8083,
   "opening": {
     "map": 5,
     "x": 3,
@@ -8,6 +8,8 @@
   "normal_input": "four directions, blocked movement, king dialogue without direction menu, NPC facing",
   "hero_oam_cases": 64,
   "follower_corner_path_pixels": 64,
+  "overworld_directions": 4,
+  "princess_side_frames_mirror": true,
   "original_chr_banks": 4,
   "debug_entries": [
     "stairs map 5 to 4",
@@ -16,9 +18,10 @@
   ],
   "limits": "JSNES only; debugger entries are not a complete playthrough or hardware validation.",
   "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
-  "output_sha1": "129cd87799f57aa4db7f25e3e44982ae15993493",
+  "output_sha1": "a9455feb7e606bb591d5f00a5b19e330b1e6f0b7",
   "python_tests_passed": 11,
   "ips_roundtrip": true,
   "original_chr_identical": true,
-  "prg_outside_declared_changes_identical": true
+  "prg_outside_declared_changes_identical": true,
+  "overworld_battle_entry_and_exit": true
 }

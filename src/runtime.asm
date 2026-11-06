@@ -28,7 +28,7 @@ serial:
 
 ; Rendering bank restore is distinct from raw CHR data access.
 render_bank:
-    LDA $8D
+    LDA $6805
     BMI render_original
     LDA #$34
     JMP mapper
@@ -77,7 +77,7 @@ npc_setup:
     RTS
 
 hero_read:
-    LDA $8D
+    LDA $6805
     BMI hero_original
     LDA $67F0
     BEQ hero_up
@@ -101,7 +101,7 @@ hero_original:
     RTS
 
 npc_tile:
-    LDA $8D
+    LDA $6805
     BMI npc_tile_original
     LDA $67F1
     BEQ npc_tile_up
@@ -125,7 +125,7 @@ npc_tile_original:
     RTS
 
 npc_attr:
-    LDA $8D
+    LDA $6805
     BMI npc_attr_original
     LDA $67F1
     BEQ npc_attr_up
@@ -207,8 +207,7 @@ follower:
     PHA
     LDA $43
     PHA
-    LDA $8D
-    AND #$F0
+    LDA $6805
     BEQ follower_field
     JMP follower_exit
 follower_field:
@@ -267,8 +266,10 @@ follower_reset:
     STA $67F3
     LDA $90
     STA $67F4
+    STA $6802
     LDA $92
     STA $67F5
+    STA $6803
     LDA $91
     STA $67FE
     LDA $93
@@ -276,6 +277,7 @@ follower_reset:
     LDA #$00
     STA $67F6
     LDA $67F0
+    STA $6804
     STA $67F7
     LDX #$0F
 follower_fill:
@@ -347,6 +349,7 @@ follower_step_end:
     DEC $67FC
     BNE follower_step
 follower_draw:
+    JSR follower_facing
     LDX $67F6
     LDA $6960,X
     STA $42
@@ -369,7 +372,7 @@ follower_draw:
     CLC
     ADC #$6F
     STA $67FB
-    LDA $6940,X
+    LDA $6804
     STA $67F1
     LDA $50
     AND #$08
@@ -506,3 +509,55 @@ follower_validate_next:
 follower_invalid:
     CLC
     RTS
+
+; Face the direction the follower actually travelled. Hold facing while idle.
+; Ring entries describe the next outgoing step, which is too early at corners.
+follower_facing:
+    LDX $67F6
+    LDA $6900,X
+    SEC
+    SBC $6802
+    BEQ follower_facing_y
+    BMI follower_facing_left
+    LDA #$01
+    BNE follower_facing_set
+follower_facing_left:
+    LDA #$03
+    BNE follower_facing_set
+follower_facing_y:
+    LDA $6920,X
+    SEC
+    SBC $6803
+    BEQ follower_facing_save
+    BMI follower_facing_up
+    LDA #$02
+    BNE follower_facing_set
+follower_facing_up:
+    LDA #$00
+follower_facing_set:
+    STA $6804
+follower_facing_save:
+    LDA $6900,X
+    STA $6802
+    LDA $6920,X
+    STA $6803
+    RTS
+
+; $8D=$FF is shared by overworld exploration AND overworld battles.
+; Track the real battle lifecycle without altering the game's $8D semantics.
+battle_begin:
+    LDA $8D
+    ORA #$80
+    STA $6805
+    RTS
+battle_end:
+    STA $8D
+    LDA #$00
+    STA $6805
+    JSR render_bank
+    LDA #$02
+    RTS
+map_reset:
+    LDA #$00
+    STA $6805
+    JMP $B268
