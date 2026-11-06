@@ -58,7 +58,7 @@ JSNES の固定リビジョンは `b8a45d088e922b6abcd87c4eb1b7237919e9d3d2`。�
 
 ## 調査記録
 
-- [ベース選定の判断と採用記録](research/decision-gate.md)
+- [ベース選定と比較結果](research/decision-gate.md)
 - [FC／NES比較](research/base-selection.md)
 - [FCコード位置](docs/fc-static-analysis.md)
 - [実ROMの識別と数値](docs/base-rom-investigation.md)
