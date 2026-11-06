@@ -7,7 +7,7 @@
   "work_ram_bytes": 8192,
   "battery": false,
   "bootstrap_bytes": 101,
-  "runtime_bytes": 976,
+  "runtime_bytes": 1045,
   "symbols": {
     "mapper": "6000",
     "selected": "600A",
@@ -75,7 +75,15 @@
     "follower_facing_save": "63A6",
     "battle_begin": "63B3",
     "battle_end": "63BB",
-    "map_reset": "63C8"
+    "map_reset": "63C8",
+    "auto_stairs": "63D0",
+    "auto_stairs_enter": "63DD",
+    "menu_selection": "63E2",
+    "menu_search": "63F3",
+    "menu_status": "63F7",
+    "menu_selected": "63F9",
+    "search_or_take": "63FE",
+    "search_chest": "6412"
   },
   "hooks": [
     {
@@ -207,7 +215,32 @@
       "cpu": "BC47",
       "bytes": 4,
       "purpose": "Update path history and render princess after NPCs"
+    },
+    {
+      "cpu": "CBC8",
+      "bytes": 4,
+      "purpose": "Use existing stairs handler only after successful walking entry"
+    },
+    {
+      "cpu": "CD91",
+      "bytes": 4,
+      "purpose": "Map six cursor positions to original command handlers"
+    },
+    {
+      "cpu": "CDF0",
+      "bytes": 3,
+      "purpose": "Search unopened chests with the original TAKE routine"
+    },
+    {
+      "cpu": "829A",
+      "bytes": 1,
+      "purpose": "Shrink field command window and cursor bounds to three rows"
+    },
+    {
+      "cpu": "843F",
+      "bytes": 92,
+      "purpose": "Reorder field menu to talk/spell, search/item, door/status"
     }
   ],
-  "output_sha1": "a9455feb7e606bb591d5f00a5b19e330b1e6f0b7"
+  "output_sha1": "6455ce255e94f2745c69f083a400f71aabb26e44"
 }

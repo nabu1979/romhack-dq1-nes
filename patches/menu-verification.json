@@ -1,0 +1,15 @@
+{
+  "output_sha1": "6455ce255e94f2745c69f083a400f71aabb26e44",
+  "frames": 15865,
+  "six_command_dispatch": true,
+  "cursor_six_positions_and_bounds": true,
+  "cancel": true,
+  "search_chest_gold_and_repeat": true,
+  "search_chest_item": true,
+  "full_inventory_original_handler": true,
+  "key_and_herb_caps": true,
+  "hidden_token_flute_armor": true,
+  "empty_search": true,
+  "original_search_and_take_bodies_unchanged": true,
+  "limits": "JSNES with debugger map/position/inventory fixtures; menu selections and discovery/collection use normal controller input."
+}

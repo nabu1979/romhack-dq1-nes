@@ -1,10 +1,12 @@
 {
-  "frames": 8083,
+  "output_sha1": "6455ce255e94f2745c69f083a400f71aabb26e44",
+  "frames": 8141,
   "opening": {
     "map": 5,
     "x": 3,
     "y": 4
   },
+  "opening_faces_king": true,
   "normal_input": "four directions, blocked movement, king dialogue without direction menu, NPC facing",
   "hero_oam_cases": 64,
   "follower_corner_path_pixels": 64,
@@ -16,12 +18,5 @@
     "slime battle",
     "staff roll (2400 frames)"
   ],
-  "limits": "JSNES only; debugger entries are not a complete playthrough or hardware validation.",
-  "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
-  "output_sha1": "a9455feb7e606bb591d5f00a5b19e330b1e6f0b7",
-  "python_tests_passed": 11,
-  "ips_roundtrip": true,
-  "original_chr_identical": true,
-  "prg_outside_declared_changes_identical": true,
-  "overworld_battle_entry_and_exit": true
+  "limits": "JSNES only; debugger entries are not a complete playthrough or hardware validation."
 }
