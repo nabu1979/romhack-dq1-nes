@@ -33,9 +33,14 @@ def compare(jp, us):
         ],
         "base_stats_180_bytes_equal":
             jp[0xBF10:0xBFC4] == us[0x60DD:0x6191],
-        "enemy_candidate_640_bytes_equal":
+        "enemy_table_640_bytes_equal":
             jp[0xF24C:0xF4CC] == us[0x5E5B:0x60DB],
-        "caution": "Enemy candidate is in JP CHR; its runtime use is not yet established.",
+        "sprite_table_bytes": {"jp": 256, "us": 1024},
+        "sprite_tile_ids": {
+            "jp": len(set(jp[0x2848:0x2948:2])),
+            "us": len(set(us[0x1344:0x1744:2])),
+        },
+        "caution": "Table equality does not establish equality of battle calculations.",
     }
 
 if __name__ == "__main__":
