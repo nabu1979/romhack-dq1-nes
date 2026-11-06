@@ -1,0 +1,20 @@
+# Original game ROM images and private local test data
+*.nes
+*.NES
+*.unf
+*.unif
+*.fds
+
+# Local test outputs and temporary files
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+*.sav
+*.srm
+*.state
+*.state.*
+output/
+build/
+
+# Keep patch files (.ips/.bps/.xdelta) trackable for later distribution.
