@@ -1,0 +1,196 @@
+{
+  "emulator": "jsnes 2.1.0",
+  "checked": 27,
+  "changed": 24,
+  "inspected": [
+    {
+      "map": 4,
+      "x": 24,
+      "y": 1,
+      "direction": 2,
+      "conversationSlot": 30
+    },
+    {
+      "map": 4,
+      "x": 20,
+      "y": 26,
+      "direction": 3,
+      "conversationSlot": 51
+    },
+    {
+      "map": 7,
+      "x": 1,
+      "y": 1,
+      "direction": 2,
+      "conversationSlot": 30
+    },
+    {
+      "map": 7,
+      "x": 19,
+      "y": 4,
+      "direction": 0,
+      "conversationSlot": 36
+    },
+    {
+      "map": 7,
+      "x": 22,
+      "y": 12,
+      "direction": 3,
+      "conversationSlot": 39
+    },
+    {
+      "map": 7,
+      "x": 14,
+      "y": 21,
+      "direction": 3,
+      "conversationSlot": 45
+    },
+    {
+      "map": 8,
+      "x": 24,
+      "y": 4,
+      "direction": 3,
+      "conversationSlot": 15
+    },
+    {
+      "map": 8,
+      "x": 5,
+      "y": 4,
+      "direction": 2,
+      "conversationSlot": 30
+    },
+    {
+      "map": 8,
+      "x": 10,
+      "y": 21,
+      "direction": 3,
+      "conversationSlot": 48
+    },
+    {
+      "map": 8,
+      "x": 25,
+      "y": 25,
+      "direction": 3,
+      "conversationSlot": 54
+    },
+    {
+      "map": 9,
+      "x": 5,
+      "y": 11,
+      "direction": 3,
+      "conversationSlot": 42
+    },
+    {
+      "map": 9,
+      "x": 17,
+      "y": 15,
+      "direction": 3,
+      "conversationSlot": 45
+    },
+    {
+      "map": 9,
+      "x": 10,
+      "y": 18,
+      "direction": 0,
+      "conversationSlot": 51
+    },
+    {
+      "map": 10,
+      "x": 22,
+      "y": 5,
+      "direction": 3,
+      "conversationSlot": 12
+    },
+    {
+      "map": 10,
+      "x": 8,
+      "y": 3,
+      "direction": 2,
+      "conversationSlot": 30
+    },
+    {
+      "map": 10,
+      "x": 27,
+      "y": 6,
+      "direction": 2,
+      "conversationSlot": 33
+    },
+    {
+      "map": 10,
+      "x": 2,
+      "y": 7,
+      "direction": 1,
+      "conversationSlot": 36
+    },
+    {
+      "map": 10,
+      "x": 2,
+      "y": 12,
+      "direction": 1,
+      "conversationSlot": 39
+    },
+    {
+      "map": 10,
+      "x": 7,
+      "y": 12,
+      "direction": 3,
+      "conversationSlot": 42
+    },
+    {
+      "map": 10,
+      "x": 24,
+      "y": 12,
+      "direction": 1,
+      "conversationSlot": 45
+    },
+    {
+      "map": 10,
+      "x": 22,
+      "y": 13,
+      "direction": 3,
+      "conversationSlot": 48
+    },
+    {
+      "map": 10,
+      "x": 22,
+      "y": 22,
+      "direction": 2,
+      "conversationSlot": 54
+    },
+    {
+      "map": 10,
+      "x": 27,
+      "y": 26,
+      "direction": 3,
+      "conversationSlot": 57
+    },
+    {
+      "map": 11,
+      "x": 4,
+      "y": 7,
+      "direction": 0,
+      "conversationSlot": 36
+    },
+    {
+      "map": 11,
+      "x": 23,
+      "y": 7,
+      "direction": 2,
+      "conversationSlot": 39
+    },
+    {
+      "map": 11,
+      "x": 16,
+      "y": 18,
+      "direction": 1,
+      "conversationSlot": 48
+    },
+    {
+      "map": 11,
+      "x": 3,
+      "y": 23,
+      "direction": 1,
+      "conversationSlot": 51
+    }
+  ]
+}

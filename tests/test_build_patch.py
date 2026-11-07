@@ -43,6 +43,22 @@ class BuildTests(unittest.TestCase):
             with self.subTest(source=source[:20]), self.assertRaises(ValueError):
                 builder.assemble(source,0x6000)
 
+    def test_counter_bits_and_signatures(self):
+        import json
+        entries = json.loads((builder.ROOT/'src/counter-facing.json').read_text())
+        data = bytearray(65552)
+        for e in entries:
+            o = int(e['offset'],16)
+            data[o:o+3] = bytes.fromhex(e['expected'])
+        original = bytes(data)
+        builder.apply_counter_facing(data)
+        differences = [i for i,(a,b) in enumerate(zip(original,data)) if a != b]
+        self.assertEqual(len(entries),27)
+        self.assertEqual(len(differences),24)
+        self.assertTrue(all((original[i]^data[i]) & ~0x60 == 0 for i in differences))
+        with self.assertRaisesRegex(ValueError,'signature'):
+            builder.apply_counter_facing(bytearray(65552))
+
     def test_wrong_rom_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'checksum'):
             builder.build(bytes(65552),bytes(81936))

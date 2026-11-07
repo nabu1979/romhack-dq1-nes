@@ -1,0 +1,11 @@
+{
+  "output_sha1": "81e6cfcbcb546192daf0d9fedd09ece9af324edd",
+  "frames": 8169,
+  "maps": 28,
+  "stair_tiles": 79,
+  "arrival_positions": 72,
+  "connectivity_comparisons": 2144,
+  "non_stair_access_comparisons": 61832,
+  "no_new_stair_arrival_traps": true,
+  "limits": "Static movement graph from emulated map definitions, hidden stairs revealed, doors open; moving NPCs, encounters, key supply and event prerequisites are excluded. This complements normal-input stair tests, not a full playthrough."
+}

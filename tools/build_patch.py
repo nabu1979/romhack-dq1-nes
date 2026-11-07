@@ -111,6 +111,21 @@ def make_ips(original, modified):
         out.extend(modified[start:pos])
     return bytes(out + b'EOF')
 
+def apply_counter_facing(out):
+    """Explicit audited placements, never infer actors from nearby furniture."""
+    placements = json.loads((ROOT/'src/counter-facing.json').read_text())
+    for entry in placements:
+        offset = int(entry['offset'], 16)
+        expected = bytes.fromhex(entry['expected'])
+        if bytes(out[offset:offset+3]) != expected:
+            raise ValueError(f'Counter NPC signature mismatch at {offset:04X}')
+        direction = entry['direction']
+        if direction not in range(4):
+            raise ValueError('Invalid NPC direction')
+        out[offset+1] = (out[offset+1] & 0x9F) | (direction << 5)
+    return placements
+
+
 def build(jp, us):
     if hashlib.sha1(jp).hexdigest() != JP_SHA1 or hashlib.sha1(us).hexdigest() != US_SHA1:
         raise ValueError('Input ROM checksum mismatch')
@@ -122,6 +137,7 @@ def build(jp, us):
     out[5] = 8                       # 64 KiB CHR ROM
     out[6] = 0x11                    # MMC1, vertical, no battery
     out[8] = 1                       # 8 KiB volatile PRG RAM
+    counter_facing = apply_counter_facing(out)
     original_table = jp[0x2848:0x2948]
     out[0x2848:0x2948] = boot.ljust(256, b'\xEA')
     hooks = []
@@ -192,7 +208,7 @@ def build(jp, us):
     out.extend(graphics + helper + bytes(16384))
     assert len(out) == 16 + 32768 + 65536
     assert out[0x8010:0x10010] == jp[0x8010:0x10010]
-    manifest = {'base_sha1':JP_SHA1,'donor_sha1':US_SHA1,'mapper':1,
+    manifest = {'counter_facing':counter_facing,'base_sha1':JP_SHA1,'donor_sha1':US_SHA1,'mapper':1,
                 'prg_bytes':32768,'chr_bytes':65536,'work_ram_bytes':8192,
                 'battery':False,'bootstrap_bytes':len(boot),'runtime_bytes':len(code),
                 'symbols':{k:f'{v:04X}' for k,v in labels.items()},'hooks':hooks,

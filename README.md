@@ -38,7 +38,7 @@ python3 tools/build_patch.py /path/to/Japan.nes /path/to/USA-Rev1.nes
 ## 変更と保持範囲
 
 - 主人公は移動方向へ向きます。壁や人物に阻まれても向きが変わります。
-- NPC は既存の方向情報で描画し、会話相手はこちらを向きます。
+- NPC は既存の方向情報で描画し、会話相手はこちらを向きます。カウンター内の店主など27配置は最初からカウンター側を向きます（24配置変更、既存の上向き3配置は維持）。他のNPCと目の画像は変更しません。[対象・検証](docs/counter-facing.md)
 - 「はなす」の方向選択画面を省略し、主人公の向きで既存の隣接・カウンター探索へ進みます。
 - 救出後も主人公は装備に応じた通常の姿。姫は専用の四方向画像で追従します。壁に向き直るだけでは移動せず、マップ切替・ワープ後は主人公位置から追従を再開します。
 
@@ -65,3 +65,4 @@ JSNES の固定リビジョンは `b8a45d088e922b6abcd87c4eb1b7237919e9d3d2`。�
 - [比較結果JSON](research/rom-observations.json)
 - [元ROMの操作スモーク](tools/smoke_fc.mjs)
 - [調査Issue #1](https://github.com/nabu1979/romhack-dq1-nes/issues/1)
+

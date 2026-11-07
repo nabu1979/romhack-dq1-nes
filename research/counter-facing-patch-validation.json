@@ -1,0 +1,22 @@
+{
+  "output_sha1": "81e6cfcbcb546192daf0d9fedd09ece9af324edd",
+  "frames": 8141,
+  "opening": {
+    "map": 5,
+    "x": 3,
+    "y": 4
+  },
+  "opening_faces_king": true,
+  "normal_input": "four directions, blocked movement, king dialogue without direction menu, NPC facing",
+  "hero_oam_cases": 64,
+  "follower_corner_path_pixels": 64,
+  "overworld_directions": 4,
+  "princess_side_frames_mirror": true,
+  "original_chr_banks": 4,
+  "debug_entries": [
+    "stairs map 5 to 4",
+    "slime battle",
+    "staff roll (2400 frames)"
+  ],
+  "limits": "JSNES only; debugger entries are not a complete playthrough or hardware validation."
+}
