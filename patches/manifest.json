@@ -386,6 +386,21 @@
   },
   "hooks": [
     {
+      "cpu": "F10B",
+      "bytes": 1,
+      "purpose": "Bound CHR data reads to 80 bytes per vblank for MMC1"
+    },
+    {
+      "cpu": "F112",
+      "bytes": 1,
+      "purpose": "Bound CHR data reads to 80 bytes per vblank for MMC1"
+    },
+    {
+      "cpu": "F121",
+      "bytes": 1,
+      "purpose": "Bound CHR data reads to 80 bytes per vblank for MMC1"
+    },
+    {
       "cpu": "C79E",
       "bytes": 5,
       "purpose": "MMC1 boot and helper load"
@@ -541,5 +556,5 @@
       "purpose": "Reorder field menu to talk/spell, search/item, door/status"
     }
   ],
-  "output_sha1": "81e6cfcbcb546192daf0d9fedd09ece9af324edd"
+  "output_sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1"
 }

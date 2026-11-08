@@ -1,6 +1,6 @@
 // Audit initial counter-facing bits and normal-input counter conversations.
 // node tools/test_counter_facing.mjs /path/to/jsnes/src/nes.js patched.nes Japan.nes USA-Rev1.nes
-// Tested JSNES 2.1.0 (npm package).
+// Tested JSNES revision: b8a45d088e922b6abcd87c4eb1b7237919e9d3d2.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -35,7 +35,10 @@ const snapshot=JSON.stringify(nes.toJSON());
 let stairsEntries=0, reveals=0;
 function watch(){
  const execute2=nes.cpu.emulate.bind(nes.cpu);
- nes.cpu.emulate=()=>{const pc=(nes.cpu.REG_PC+1)&65535;if(pc===0xb1fd)loaded=Array.from(nes.cpu.mem.slice(0x51,0x8d));if(pc===0xcf01)target=nes.cpu.REG_Y;if(pc===0xd7af)stairsEntries++;if(pc===0xdf96)reveals++;return execute2();};
+ nes.cpu.emulate=()=>{const pc=(nes.cpu.REG_PC+1)&65535;if(pc===0xb1fd)loaded=Array.from(nes.cpu.mem.slice(0x51,0x8d));// Some audited actors can wander. At the game's own menu freeze point,
+ // restore initial positions as a debugger fixture, not a ROM behaviour change.
+ if(pc===0xcd77 && loaded)nes.cpu.mem.set(loaded,0x51);
+ if(pc===0xcf01)target=nes.cpu.REG_Y;if(pc===0xd7af)stairsEntries++;if(pc===0xdf96)reveals++;return execute2();};
 }
 function place(map,x,y,flags=0) {
  nes.fromJSON(JSON.parse(snapshot));watch();const m=nes.cpu.mem;
@@ -68,7 +71,9 @@ for(const e of entries){
  assert.equal(tile(e.x+dx,e.y+dy),14,'Counter between hero and NPC');
  assert.ok(tile(e.x+2*dx,e.y+2*dy)<14,'Player side walkable');
  nes.cpu.mem[0x67f0]=(e.direction+2)&3;
- run([...press(0,60),...press(0,120)]);
+ // A map's automatic status window can consume the first A press. Do not
+ // assume exactly two presses at a fixed frame phase reach TALK.
+ for(let tries=0;tries<4 && target===null;tries++)run([[0,8],240]);
  assert.equal(target,i,`Counter conversation ${e.map}/${e.x}/${e.y}`);
  assert.equal((nes.cpu.mem[0x52+i]>>5)&3,e.direction);
  inspected.push({map:e.map,x:e.x,y:e.y,direction:e.direction,conversationSlot:target});
@@ -79,4 +84,4 @@ for(let i=0x2978;i<0x2b30;i++){
  if(offsets.has(i))assert.equal((rom[i]^jp[i])&~0x60,0);
  else assert.equal(rom[i],jp[i]);
 }
-console.log(JSON.stringify({emulator:'jsnes 2.1.0',checked:inspected.length,changed:offsets.size,inspected},null,2));
+console.log(JSON.stringify({emulator:'jsnes b8a45d088e922b6abcd87c4eb1b7237919e9d3d2',fixture:'NPC initial positions restored at menu freeze; normal A input with bounded retries',output_sha1:createHash('sha1').update(rom).digest('hex'),checked:inspected.length,changed:offsets.size,inspected},null,2));

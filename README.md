@@ -16,6 +16,8 @@
 | しらべる | どうぐ |
 | とびら | つよさ |
 
+街・城とフィールドの切替時の一瞬の描画崩れは、CHRデータ転送が表示開始までにはみ出す問題を修正しました。[原因と検証](docs/map-transitions.md)
+
 [メニュー改修と検証](docs/command-menu.md) · [階段自動移動と検証](docs/auto-stairs.md)
 
 ## ビルド
@@ -52,6 +54,7 @@ node tools/test_patch.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.ne
 node tools/test_stairs.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 node tools/test_menu.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 node tools/test_stair_routes.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_transitions.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 ```
 
 JSNES の固定リビジョンは `b8a45d088e922b6abcd87c4eb1b7237919e9d3d2`。検証範囲と実機・通しプレイ等の未確認範囲は [実装・検証記録](docs/implementation.md) を参照してください。ROM 本体・抽出素材・エミュレータ状態はリポジトリに含めません。

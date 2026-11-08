@@ -63,9 +63,9 @@ NPCは元の`$52,X`のbits 5–6を描画に使う。カウンター内の27配�
 
 ## 成果物
 
-- [IPSパッチ](../patches/dq1-four-directions.ips): 33,372 byte
-- IPS SHA-256: `2e3f0e28262e379378685383bd687a7dd998cf81657a9e2c54af032af37743f6`
-- 出力ROM SHA-1: `6455ce255e94f2745c69f083a400f71aabb26e44`
+- [IPSパッチ](../patches/dq1-four-directions.ips): 33,534 byte
+- IPS SHA-256: `f78f835f73b522d8cb330167a36cd5d5f7682d63259992fdae8590dd376a2899`
+- 出力ROM SHA-1: `b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1`
 - ソース: [bootstrap.asm](../src/bootstrap.asm)、[runtime.asm](../src/runtime.asm)、[build_patch.py](../tools/build_patch.py)
 
 元ROMと生成ROM、エミュレータ本体・状態はコミットしない。IPSの適用先・ビルド手順は [README](../README.md) を参照。
@@ -79,3 +79,7 @@ NPCは元の`$52,X`のbits 5–6を描画に使う。カウンター内の27配�
 追加回帰: フィールドで通常の四方向入力を行い、`$8D=$FF`・追加CHR bank 4・主人公の方向別OAM・姫の表示を確認。フィールドから戦闘へ入り元CHRへ戻ること、戦闘終了処理後に追加CHRへ戻ることも確認。姫の曲がり角は前後座標の差に基づく向きと照合し、左右画像はピクセル単位で鏡像一致、両歩行コマの頭部は同一であることを検査する。
 
 修正前ROMのステートセーブには旧RAMコードと画像表が残るため、修正ROMは電源投入状態から起動する。
+
+## 不具合修正: マップ切替の描画タイミング
+
+CHRデータの1回の転送量を112から80 byteへ減らし、MMC1切替・描画復帰を垂直帰線期間内に収める。3 byteのみ変更し、既存の店主の向きと画像は保持。16経路・112転送ケースの詳細は[原因と検証](map-transitions.md)、現在の測定値は[検証JSON](../patches/transitions-verification.json)を参照。

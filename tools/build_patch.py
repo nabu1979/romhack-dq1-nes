@@ -152,6 +152,12 @@ def build(jp, us):
         hooks.append({'cpu':f'{cpu:04X}', 'bytes':len(expected), 'purpose':reason})
     def call(name):
         return b'\x20' + labels[name].to_bytes(2, 'little')
+    # The original 112-byte CHR read nearly fills NTSC vblank with one CNROM
+    # store. Two MMC1 serial selections add enough time to spill into rendering.
+    # Keep the original bounded-copy loop and all pointer/length arithmetic;
+    # lower its three shared chunk-size immediates to 80 bytes.
+    for address in [0xF10B, 0xF112, 0xF121]:
+        patch(address, '70', b'\x50', 'Bound CHR data reads to 80 bytes per vblank for MMC1')
     patch(0xC79E,'a9 88 8d 00 20',b'\x20'+boot_labels['start'].to_bytes(2,'little')+b'\xea\xea','MMC1 boot and helper load')
     for address, original in [(0xC495,'8d 94 c4'),(0xC5F3,'8d f2 c5'),(0xC5F9,'8d f8 c5'),(0xC5FF,'8d fe c5'),(0xC605,'8d 04 c6'),(0xEE73,'8d 72 ee')]:
         patch(address, original, call('mapper'), 'CNROM to MMC1 CHR selection')

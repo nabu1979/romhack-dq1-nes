@@ -1,0 +1,271 @@
+{
+  "rom_sha1": "81e6cfcbcb546192daf0d9fedd09ece9af324edd",
+  "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
+  "method": "Debugger placement followed by ordinary walking; F135 through F16D tracked at PPU scanline/dot. Pre-render begins at JSNES scanline 20, first visible line is 21.",
+  "routes": [
+    {
+      "from": {
+        "map": 1,
+        "x": 48,
+        "y": 40
+      },
+      "to": {
+        "map": 8,
+        "x": 0,
+        "y": 15
+      },
+      "transactions": [
+        {
+          "frame": 3332,
+          "start": [
+            0,
+            224
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            257
+          ]
+        },
+        {
+          "frame": 3333,
+          "start": [
+            0,
+            210
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            160
+          ]
+        },
+        {
+          "frame": 3334,
+          "start": [
+            0,
+            214
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            247
+          ]
+        },
+        {
+          "frame": 3335,
+          "start": [
+            0,
+            218
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            168
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 8,
+        "x": 0,
+        "y": 15
+      },
+      "to": {
+        "map": 1,
+        "x": 48,
+        "y": 41
+      },
+      "transactions": [
+        {
+          "frame": 3768,
+          "start": [
+            0,
+            215
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            242
+          ]
+        },
+        {
+          "frame": 3769,
+          "start": [
+            0,
+            222
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            166
+          ]
+        },
+        {
+          "frame": 3770,
+          "start": [
+            0,
+            223
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            250
+          ]
+        },
+        {
+          "frame": 3771,
+          "start": [
+            0,
+            224
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            168
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 43,
+        "y": 42
+      },
+      "to": {
+        "map": 4,
+        "x": 11,
+        "y": 29
+      },
+      "transactions": [
+        {
+          "frame": 4204,
+          "start": [
+            0,
+            218
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            251
+          ]
+        },
+        {
+          "frame": 4205,
+          "start": [
+            0,
+            222
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            172
+          ]
+        },
+        {
+          "frame": 4206,
+          "start": [
+            0,
+            208
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            241
+          ]
+        },
+        {
+          "frame": 4207,
+          "start": [
+            0,
+            212
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            162
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 4,
+        "x": 11,
+        "y": 29
+      },
+      "to": {
+        "map": 1,
+        "x": 43,
+        "y": 43
+      },
+      "transactions": [
+        {
+          "frame": 4640,
+          "start": [
+            0,
+            224
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            257
+          ]
+        },
+        {
+          "frame": 4641,
+          "start": [
+            0,
+            219
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            169
+          ]
+        },
+        {
+          "frame": 4642,
+          "start": [
+            0,
+            223
+          ],
+          "count": 112,
+          "bank": 96,
+          "end": [
+            21,
+            256
+          ]
+        },
+        {
+          "frame": 4643,
+          "start": [
+            0,
+            212
+          ],
+          "count": 41,
+          "bank": 96,
+          "end": [
+            10,
+            162
+          ]
+        }
+      ]
+    }
+  ]
+}

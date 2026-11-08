@@ -1,0 +1,1015 @@
+{
+  "output_sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1",
+  "chunk_bytes": 80,
+  "frames": 10313,
+  "normal_input_transitions": [
+    {
+      "from": {
+        "map": 1,
+        "x": 2,
+        "y": 1
+      },
+      "to": {
+        "map": 9,
+        "x": 0,
+        "y": 14
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            234
+          ]
+        },
+        {
+          "start": [
+            0,
+            210
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            183
+          ]
+        },
+        {
+          "start": [
+            0,
+            214
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            224
+          ]
+        },
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 9,
+        "x": 0,
+        "y": 14
+      },
+      "to": {
+        "map": 1,
+        "x": 2,
+        "y": 2
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            209
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            213
+          ]
+        },
+        {
+          "start": [
+            0,
+            216
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            183
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            212
+          ]
+        },
+        {
+          "start": [
+            0,
+            209
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            176
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 104,
+        "y": 9
+      },
+      "to": {
+        "map": 7,
+        "x": 19,
+        "y": 23
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            228
+          ]
+        },
+        {
+          "start": [
+            0,
+            222
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            195
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            218
+          ]
+        },
+        {
+          "start": [
+            0,
+            212
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 7,
+        "x": 19,
+        "y": 23
+      },
+      "to": {
+        "map": 1,
+        "x": 104,
+        "y": 10
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            234
+          ]
+        },
+        {
+          "start": [
+            0,
+            219
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            192
+          ]
+        },
+        {
+          "start": [
+            0,
+            211
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            221
+          ]
+        },
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 48,
+        "y": 40
+      },
+      "to": {
+        "map": 8,
+        "x": 0,
+        "y": 15
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            234
+          ]
+        },
+        {
+          "start": [
+            0,
+            210
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            183
+          ]
+        },
+        {
+          "start": [
+            0,
+            214
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            224
+          ]
+        },
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 8,
+        "x": 0,
+        "y": 15
+      },
+      "to": {
+        "map": 1,
+        "x": 48,
+        "y": 41
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            222
+          ]
+        },
+        {
+          "start": [
+            0,
+            207
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            174
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            212
+          ]
+        },
+        {
+          "start": [
+            0,
+            209
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            176
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 43,
+        "y": 42
+      },
+      "to": {
+        "map": 4,
+        "x": 11,
+        "y": 29
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            228
+          ]
+        },
+        {
+          "start": [
+            0,
+            222
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            195
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            218
+          ]
+        },
+        {
+          "start": [
+            0,
+            212
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 4,
+        "x": 11,
+        "y": 29
+      },
+      "to": {
+        "map": 1,
+        "x": 43,
+        "y": 43
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            212
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            222
+          ]
+        },
+        {
+          "start": [
+            0,
+            207
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            180
+          ]
+        },
+        {
+          "start": [
+            0,
+            211
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            221
+          ]
+        },
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 48,
+        "y": 47
+      },
+      "to": {
+        "map": 2,
+        "x": 10,
+        "y": 19
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            221
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            231
+          ]
+        },
+        {
+          "start": [
+            0,
+            207
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            180
+          ]
+        },
+        {
+          "start": [
+            0,
+            220
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            230
+          ]
+        },
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 2,
+        "x": 10,
+        "y": 19
+      },
+      "to": {
+        "map": 1,
+        "x": 48,
+        "y": 48
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            228
+          ]
+        },
+        {
+          "start": [
+            0,
+            222
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            195
+          ]
+        },
+        {
+          "start": [
+            0,
+            220
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            230
+          ]
+        },
+        {
+          "start": [
+            0,
+            209
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 102,
+        "y": 71
+      },
+      "to": {
+        "map": 11,
+        "x": 29,
+        "y": 14
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            215
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            225
+          ]
+        },
+        {
+          "start": [
+            0,
+            219
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            192
+          ]
+        },
+        {
+          "start": [
+            0,
+            223
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            233
+          ]
+        },
+        {
+          "start": [
+            0,
+            209
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 11,
+        "x": 29,
+        "y": 14
+      },
+      "to": {
+        "map": 1,
+        "x": 102,
+        "y": 72
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            234
+          ]
+        },
+        {
+          "start": [
+            0,
+            219
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            192
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            218
+          ]
+        },
+        {
+          "start": [
+            0,
+            215
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            188
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 25,
+        "y": 88
+      },
+      "to": {
+        "map": 3,
+        "x": 0,
+        "y": 10
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            221
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            231
+          ]
+        },
+        {
+          "start": [
+            0,
+            207
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            180
+          ]
+        },
+        {
+          "start": [
+            0,
+            211
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            221
+          ]
+        },
+        {
+          "start": [
+            0,
+            215
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            188
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 3,
+        "x": 0,
+        "y": 10
+      },
+      "to": {
+        "map": 1,
+        "x": 25,
+        "y": 89
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            215
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            219
+          ]
+        },
+        {
+          "start": [
+            0,
+            213
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            180
+          ]
+        },
+        {
+          "start": [
+            0,
+            223
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            227
+          ]
+        },
+        {
+          "start": [
+            0,
+            224
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 1,
+        "x": 73,
+        "y": 101
+      },
+      "to": {
+        "map": 10,
+        "x": 15,
+        "y": 0
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            218
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            228
+          ]
+        },
+        {
+          "start": [
+            0,
+            222
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            195
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            218
+          ]
+        },
+        {
+          "start": [
+            0,
+            212
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "map": 10,
+        "x": 15,
+        "y": 0
+      },
+      "to": {
+        "map": 1,
+        "x": 73,
+        "y": 102
+      },
+      "transfers": [
+        {
+          "start": [
+            0,
+            212
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            222
+          ]
+        },
+        {
+          "start": [
+            0,
+            207
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            180
+          ]
+        },
+        {
+          "start": [
+            0,
+            208
+          ],
+          "bytes": 80,
+          "source_bank": 3,
+          "end": [
+            16,
+            218
+          ]
+        },
+        {
+          "start": [
+            0,
+            215
+          ],
+          "bytes": 73,
+          "source_bank": 3,
+          "end": [
+            15,
+            188
+          ]
+        }
+      ]
+    }
+  ],
+  "isolated_copy_cases": 112,
+  "transfer_count": 272,
+  "transfers_outside_vblank": 0,
+  "worst_transfer": {
+    "start": [
+      0,
+      222
+    ],
+    "bytes": 80,
+    "source_bank": 2,
+    "end": [
+      16,
+      253
+    ]
+  },
+  "limits": "JSNES fixed revision only. Debugger placements plus ordinary walking, and isolated timed CHR reads. Not hardware/other-emulator/full-playthrough validation."
+}
