@@ -1,0 +1,231 @@
+{
+  "limits": "JSNES debugger fixtures. Substitutions deliberately exceed ordinary names. Input during message is not a queued command, matching the previous ROM. No hardware or full-play claim.",
+  "variants": {
+    "before": {
+      "sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1",
+      "queue": [
+        {
+          "id": "0E6",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 46
+        },
+        {
+          "id": "0FA",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 41
+        },
+        {
+          "id": "0E7",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 27
+        },
+        {
+          "id": "0FB",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 26
+        },
+        {
+          "id": "030",
+          "max_bytes": 6,
+          "threshold_flushes": 0,
+          "enqueue_calls": 39
+        },
+        {
+          "id": "0FD",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 32
+        },
+        {
+          "id": "0EF",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 26
+        },
+        {
+          "id": "0F0",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 23
+        },
+        {
+          "id": "0F6",
+          "max_bytes": 6,
+          "threshold_flushes": 0,
+          "enqueue_calls": 24
+        },
+        {
+          "id": "10A",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 32
+        },
+        {
+          "id": "109",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 35
+        },
+        {
+          "id": "0EB",
+          "max_bytes": 6,
+          "threshold_flushes": 0,
+          "enqueue_calls": 26
+        },
+        {
+          "id": "106",
+          "max_bytes": 6,
+          "threshold_flushes": 0,
+          "enqueue_calls": 22
+        }
+      ],
+      "input": [
+        {
+          "mode": "tap_during_damage",
+          "damage_start_frame": 240,
+          "menu_ready_frame": 416,
+          "attacks_at_boundary": 1,
+          "attacks_after_fresh_press": 2,
+          "explicit_command_presses": 2
+        },
+        {
+          "mode": "hold_across_ready",
+          "damage_start_frame": 240,
+          "menu_ready_frame": 416,
+          "attacks_at_boundary": 2,
+          "attacks_after_fresh_press": 2,
+          "explicit_command_presses": 1
+        }
+      ],
+      "enemy_prefix_spell": {
+        "frames": 108,
+        "glyph_count": 29,
+        "max_columns": 17,
+        "rows": [
+          18,
+          20
+        ]
+      }
+    },
+    "after": {
+      "sha1": "e3acafa1184b2321c99a02c10fe68b6425daa7bb",
+      "queue": [
+        {
+          "id": "0E6",
+          "max_bytes": 90,
+          "threshold_flushes": 0,
+          "enqueue_calls": 30
+        },
+        {
+          "id": "0FA",
+          "max_bytes": 72,
+          "threshold_flushes": 0,
+          "enqueue_calls": 24
+        },
+        {
+          "id": "0E7",
+          "max_bytes": 54,
+          "threshold_flushes": 0,
+          "enqueue_calls": 18
+        },
+        {
+          "id": "0FB",
+          "max_bytes": 54,
+          "threshold_flushes": 0,
+          "enqueue_calls": 18
+        },
+        {
+          "id": "030",
+          "max_bytes": 87,
+          "threshold_flushes": 0,
+          "enqueue_calls": 29
+        },
+        {
+          "id": "0FD",
+          "max_bytes": 66,
+          "threshold_flushes": 0,
+          "enqueue_calls": 22
+        },
+        {
+          "id": "0EF",
+          "max_bytes": 6,
+          "threshold_flushes": 0,
+          "enqueue_calls": 21
+        },
+        {
+          "id": "0F0",
+          "max_bytes": 9,
+          "threshold_flushes": 0,
+          "enqueue_calls": 19
+        },
+        {
+          "id": "0F6",
+          "max_bytes": 36,
+          "threshold_flushes": 0,
+          "enqueue_calls": 12
+        },
+        {
+          "id": "10A",
+          "max_bytes": 69,
+          "threshold_flushes": 0,
+          "enqueue_calls": 23
+        },
+        {
+          "id": "109",
+          "max_bytes": 69,
+          "threshold_flushes": 0,
+          "enqueue_calls": 23
+        },
+        {
+          "id": "0EB",
+          "max_bytes": 60,
+          "threshold_flushes": 0,
+          "enqueue_calls": 20
+        },
+        {
+          "id": "106",
+          "max_bytes": 48,
+          "threshold_flushes": 0,
+          "enqueue_calls": 16
+        }
+      ],
+      "input": [
+        {
+          "mode": "tap_during_damage",
+          "damage_start_frame": 236,
+          "menu_ready_frame": 332,
+          "attacks_at_boundary": 1,
+          "attacks_after_fresh_press": 2,
+          "explicit_command_presses": 2
+        },
+        {
+          "mode": "hold_across_ready",
+          "damage_start_frame": 236,
+          "menu_ready_frame": 332,
+          "attacks_at_boundary": 2,
+          "attacks_after_fresh_press": 2,
+          "explicit_command_presses": 1
+        }
+      ],
+      "forced_queue": {
+        "initial_valid_writes": 48,
+        "max_bytes": 144,
+        "threshold_flushes": 1,
+        "completed": true
+      },
+      "enemy_prefix_spell": {
+        "frames": 104,
+        "glyph_count": 23,
+        "max_columns": 12,
+        "rows": [
+          18,
+          20
+        ]
+      }
+    }
+  }
+}

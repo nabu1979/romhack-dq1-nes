@@ -1,7 +1,7 @@
 {
   "emulator": "jsnes b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
   "fixture": "NPC initial positions restored at menu freeze; normal A input with bounded retries",
-  "output_sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1",
+  "output_sha1": "e3acafa1184b2321c99a02c10fe68b6425daa7bb",
   "checked": 27,
   "changed": 24,
   "inspected": [

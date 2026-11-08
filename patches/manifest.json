@@ -1,4 +1,136 @@
 {
+  "battle_messages": [
+    {
+      "id": "0E6",
+      "original_pointer": "16A8",
+      "original_hex": "fd 1f 5f f3 00 00 49 f9 4a 46 6b 22 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 19 61 fe fb ff",
+      "original_text": "{ENEMY}\u306b {NUM:0000}\u30dd\u30a4\u30f3\u30c8\u306e\\n\u30c0\u30e1\u30fc\u30b8\u3092 \u3042\u305f\u3048\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "fd 1f fe f3 00 00 22 5f 47 f8 3f 4e 48 f8 61 fe fb ff",
+      "replacement_text": "{enemy}\u306b\\n{N}\u306e \u30c0\u30e1\u30fc\u30b8\uff01",
+      "batch": true,
+      "replacement_cpu": "7600"
+    },
+    {
+      "id": "0FA",
+      "original_pointer": "17E1",
+      "original_hex": "5f f2 23 5f f3 00 00 49 f9 4a 46 6b 22 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 19 61 fe fb ff",
+      "original_text": " {HERO}\u306f {NUM:0000}\u30dd\u30a4\u30f3\u30c8\u306e\\n \u30c0\u30e1\u30fc\u30b8\u3092 \u3046\u3051\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "f2 1f fe f3 00 00 22 5f 47 f8 3f 4e 48 f8 61 fe fb ff",
+      "replacement_text": "{hero}\u306b\\n{N}\u306e \u30c0\u30e1\u30fc\u30b8\uff01",
+      "batch": true,
+      "replacement_cpu": "7612"
+    },
+    {
+      "id": "0E7",
+      "original_pointer": "16C5",
+      "original_hex": "68 69 61 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 30 33 1e 0b 61 fe fb ff",
+      "original_text": "\u30df\u30b9\uff01\\n\u30c0\u30e1\u30fc\u30b8\u3092 \u3042\u305f\u3048\u3089\u308c\u306a\u3044\uff01\\n<WAIT><FF>",
+      "replacement_hex": "68 69 61 5f 47 f8 3f 4e 48 f8 1e 15 61 fe fb ff",
+      "replacement_text": "\u30df\u30b9\uff01 \u30c0\u30e1\u30fc\u30b8\u306a\u3057\uff01",
+      "batch": true,
+      "replacement_cpu": "7624"
+    },
+    {
+      "id": "0FB",
+      "original_pointer": "17FF",
+      "original_hex": "5f 68 69 61 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 1e 0b 61 fe fb ff",
+      "original_text": " \u30df\u30b9\uff01\\n \u30c0\u30e1\u30fc\u30b8\u3092 \u3046\u3051\u306a\u3044\uff01\\n<WAIT><FF>",
+      "replacement_hex": "68 69 61 5f 47 f8 3f 4e 48 f8 1e 15 61 fe fb ff",
+      "replacement_text": "\u30df\u30b9\uff01 \u30c0\u30e1\u30fc\u30b8\u306a\u3057\uff01",
+      "batch": true,
+      "replacement_cpu": "7634"
+    },
+    {
+      "id": "030",
+      "original_pointer": "03CA",
+      "original_hex": "f2 23 5f fd 22 fe b1 36 5f 1d 1e 0d 19 61 fc",
+      "original_text": "{HERO}\u306f {ENEMY}\u306e\\n\u3058\u3085\u3082\u3093\u3092 \u3068\u306a\u3048\u305f\uff01<FC>",
+      "replacement_hex": "f2 23 5f fd 36 fe 1d 1e 0d 19 61 fc",
+      "replacement_text": "{hero}\u306f {spell}\u3092\\n\u3068\u306a\u3048\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "7644"
+    },
+    {
+      "id": "0FD",
+      "original_pointer": "181A",
+      "original_hex": "fd 22 fe 5f b1 36 5f 1d 1e 0d 19 61 fc",
+      "original_text": "{ENEMY}\u306e\\n \u3058\u3085\u3082\u3093\u3092 \u3068\u306a\u3048\u305f\uff01<FC>",
+      "replacement_hex": "fe fd 36 5f 1d 1e 0d 19 61 fc",
+      "replacement_text": "\\n{spell}\u3092 \u3068\u306a\u3048\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "7650"
+    },
+    {
+      "id": "0EF",
+      "original_pointer": "173B",
+      "original_hex": "12 0b 12 37 1a 5f f3 00 00 49 f9 4a 46 6b 0f 11 1d 11 fc",
+      "original_text": "\u3051\u3044\u3051\u3093\u3061 {NUM:0000}\u30dd\u30a4\u30f3\u30c8\u304b\u304f\u3068\u304f<FC>",
+      "replacement_hex": "12 0b 12 37 1a 5f f3 00 00 5f 0f 11 1d 11 fc",
+      "replacement_text": "\u3051\u3044\u3051\u3093\u3061 {N} \u304b\u304f\u3068\u304f",
+      "batch": false,
+      "replacement_cpu": "765A"
+    },
+    {
+      "id": "0F0",
+      "original_pointer": "174E",
+      "original_hex": "f3 00 00 45 f8 4e 43 42 36 5f ba 61 fc",
+      "original_text": "{NUM:0000}\u30b4\u30fc\u30eb\u30c9\u3092 \u3066\u306b\u3044\u308c\u305f\uff01<FC>",
+      "replacement_hex": "f3 00 00 45 f8 4e 43 42 5f 0f 11 1d 11 fc",
+      "replacement_text": "{N}\u30b4\u30fc\u30eb\u30c9 \u304b\u304f\u3068\u304f",
+      "batch": false,
+      "replacement_cpu": "7669"
+    },
+    {
+      "id": "0F6",
+      "original_pointer": "17AE",
+      "original_hex": "b0 5f 28 35 31 13 28 33 1c 15 28 38 19 61 fe fb ff",
+      "original_text": "\u3057\u304b\u3057 \u307e\u308f\u308a\u3053\u307e\u308c\u3066\u3057\u307e\u3063\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "28 35 31 13 28 33 19 61 fe fb ff",
+      "replacement_text": "\u307e\u308f\u308a\u3053\u307e\u308c\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "7677"
+    },
+    {
+      "id": "10A",
+      "original_pointer": "1B69",
+      "original_hex": "fd 23 5f 16 e6 2d 11 fe 29 36 0f 35 15 19 61 fe fb ff",
+      "original_text": "{ENEMY}\u306f \u3059\u3070\u3084\u304f\\n\u307f\u3092\u304b\u308f\u3057\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "fd 23 fe 29 36 0f 35 15 19 61 fe fb ff",
+      "replacement_text": "{enemy}\u306f\\n\u307f\u3092\u304b\u308f\u3057\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "7682"
+    },
+    {
+      "id": "109",
+      "original_pointer": "1B56",
+      "original_hex": "5f fd 23 5f 10 de d7 fe 5f 0f 0b 25 11 15 19 61 fe fb ff",
+      "original_text": " {ENEMY}\u306f \u304d\u305a\u304c\\n \u304b\u3044\u3075\u304f\u3057\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "fd 23 fe 0f 0b 25 11 15 19 61 fe fb ff",
+      "replacement_text": "{enemy}\u306f\\n\u304b\u3044\u3075\u304f\u3057\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "768F"
+    },
+    {
+      "id": "0EB",
+      "original_pointer": "1707",
+      "original_hex": "b0 5f b1 23 5f 10 0f 1e 0f 38 19 61 fe fb ff",
+      "original_text": "\u3057\u304b\u3057 \u3058\u3085\u3082\u3093\u306f \u304d\u304b\u306a\u304b\u3063\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "b1 23 5f 10 0f 1e 0f 38 19 61 fe fb ff",
+      "replacement_text": "\u3058\u3085\u3082\u3093\u306f \u304d\u304b\u306a\u304b\u3063\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "769C"
+    },
+    {
+      "id": "106",
+      "original_pointer": "1B2D",
+      "original_hex": "f2 23 5f 21 2a 38 1c 15 28 38 19 61 fe fb ff",
+      "original_text": "{HERO}\u306f \u306d\u3080\u3063\u3066\u3057\u307e\u3063\u305f\uff01\\n<WAIT><FF>",
+      "replacement_hex": "f2 23 5f 21 2a 38 19 61 fe fb ff",
+      "replacement_text": "{hero}\u306f \u306d\u3080\u3063\u305f\uff01",
+      "batch": true,
+      "replacement_cpu": "76A9"
+    }
+  ],
   "counter_facing": [
     {
       "map": 4,
@@ -306,7 +438,7 @@
   "work_ram_bytes": 8192,
   "battery": false,
   "bootstrap_bytes": 101,
-  "runtime_bytes": 1045,
+  "runtime_bytes": 1232,
   "symbols": {
     "mapper": "6000",
     "selected": "600A",
@@ -382,9 +514,44 @@
     "menu_status": "63F7",
     "menu_selected": "63F9",
     "search_or_take": "63FE",
-    "search_chest": "6412"
+    "search_chest": "6412",
+    "battle_text": "6415",
+    "battle_text_scan": "642F",
+    "battle_text_compare": "6439",
+    "battle_text_next": "645D",
+    "battle_text_done": "6464",
+    "battle_text_step": "646B",
+    "battle_text_ready": "647F",
+    "battle_text_no_extra": "64A7",
+    "battle_text_save_extra": "64A9",
+    "battle_text_decode": "64AC",
+    "battle_text_original_step": "64AF",
+    "battle_text_finish": "64B5",
+    "battle_text_hold": "64C2",
+    "battle_text_finish_clear": "64C8",
+    "battle_text_finish_original": "64CD"
   },
   "hooks": [
+    {
+      "cpu": "C46F",
+      "bytes": 3,
+      "purpose": "Battle-only concise message pointers; reuse original decoder"
+    },
+    {
+      "cpu": "C481",
+      "bytes": 3,
+      "purpose": "Bounded batch rendering for audited battle text"
+    },
+    {
+      "cpu": "C475",
+      "bytes": 3,
+      "purpose": "Keep a readable 60-frame hold after batched battle messages"
+    },
+    {
+      "cpu": "E436",
+      "bytes": 4,
+      "purpose": "Omit redundant battle command prompt; menu remains"
+    },
     {
       "cpu": "F10B",
       "bytes": 1,
@@ -556,5 +723,5 @@
       "purpose": "Reorder field menu to talk/spell, search/item, door/status"
     }
   ],
-  "output_sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1"
+  "output_sha1": "e3acafa1184b2321c99a02c10fe68b6425daa7bb"
 }

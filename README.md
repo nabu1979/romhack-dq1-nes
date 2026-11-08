@@ -20,6 +20,8 @@
 
 [メニュー改修と検証](docs/command-menu.md) · [階段自動移動と検証](docs/auto-stairs.md)
 
+戦闘では「コマンド？」の重複表示を削除し、ダメージ・呪文など13種類の文章を短縮しました。うち11種類はまとめて描画し、読む時間は残します。経験値・ゴールドは逐次表示を維持します。[DQ1/DQ3比較](research/battle-message-comparison.md) · [改修・検証](docs/battle-messages.md)
+
 ## ビルド
 
 Python 3.10 以降と、次の iNES ヘッダ付き ROM を手元に用意します。別リビジョン・異なるヘッダは誤適用防止のため拒否します。
@@ -55,6 +57,9 @@ node tools/test_stairs.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.n
 node tools/test_menu.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 node tools/test_stair_routes.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
 node tools/test_transitions.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_counter_facing.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/Japan.nes /path/to/USA-Rev1.nes
+node tools/test_battle_messages.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/previous-transition-fix.nes /path/to/Japan.nes
+node tools/test_battle_edges.mjs /path/to/jsnes/src/nes.js build/dq1-four-directions.nes /path/to/previous-transition-fix.nes
 ```
 
 JSNES の固定リビジョンは `b8a45d088e922b6abcd87c4eb1b7237919e9d3d2`。検証範囲と実機・通しプレイ等の未確認範囲は [実装・検証記録](docs/implementation.md) を参照してください。ROM 本体・抽出素材・エミュレータ状態はリポジトリに含めません。

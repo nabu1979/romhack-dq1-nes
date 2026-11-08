@@ -1,0 +1,1433 @@
+{
+  "rom_sha1": "56e0fc1f50e3a778e832d5e142d5591bd0332fad",
+  "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
+  "date": "2026-11-08",
+  "method": "Completed PPU nametable line states, observed per NES frame. Dakuten rows combined; line holds include animation and scrolling, not pure parser CPU time. Frames restart per recording. Terminal null means stopped observing, not automatic timeout.",
+  "glyph_note": "Some Japanese glyphs shared in the ROM font. Raw glyph labels may show ラりホー, common spelling is ラリホー.",
+  "cases": {
+    "encounter": [
+      {
+        "frame": 700,
+        "until_next_change_frames": 79,
+        "lines": [
+          "スライムが あらわれた！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 814,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "にげる",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          3,
+          4,
+          3
+        ]
+      }
+    ],
+    "attack": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 36,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 64,
+        "until_next_change_frames": 56,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 120,
+        "until_next_change_frames": 63,
+        "lines": [
+          "ああああの こうげき！",
+          "おおがらすに 7のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          14
+        ]
+      },
+      {
+        "frame": 205,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 261,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 343,
+        "until_next_change_frames": 56,
+        "lines": [
+          "おおがらすの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 399,
+        "until_next_change_frames": 60,
+        "lines": [
+          "おおがらすの こうげき！",
+          "ああああは 2のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 499,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      }
+    ],
+    "gira": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 35,
+        "lines": [
+          "ああ",
+          "たた  メラ     ホイミ    3ひき",
+          "じゅ",
+          "にげ  ギラ",
+          "どう"
+        ],
+        "display_character_counts": [
+          2,
+          21,
+          2,
+          6,
+          2
+        ]
+      },
+      {
+        "frame": 36,
+        "until_next_change_frames": 32,
+        "lines": [
+          "ああ",
+          "たた  メラ  スライム    ー 3ひき",
+          "じゅ",
+          "にげ  ギラ",
+          "どう"
+        ],
+        "display_character_counts": [
+          2,
+          21,
+          2,
+          6,
+          2
+        ]
+      },
+      {
+        "frame": 95,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムAの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 151,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムAの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 252,
+        "until_next_change_frames": 59,
+        "lines": [
+          "ああああは ギラを となえた！"
+        ],
+        "display_character_counts": [
+          15
+        ]
+      },
+      {
+        "frame": 311,
+        "until_next_change_frames": 65,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムAに 20のダメージ！"
+        ],
+        "display_character_counts": [
+          15,
+          15
+        ]
+      },
+      {
+        "frame": 376,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムAに 20のダメージ！",
+          "スライムAを たおした！"
+        ],
+        "display_character_counts": [
+          15,
+          15,
+          12
+        ]
+      },
+      {
+        "frame": 426,
+        "until_next_change_frames": 10,
+        "lines": [
+          "ああああは ギラを となえた！"
+        ],
+        "display_character_counts": [
+          15
+        ]
+      },
+      {
+        "frame": 436,
+        "until_next_change_frames": 65,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムBに 22のダメージ！"
+        ],
+        "display_character_counts": [
+          15,
+          15
+        ]
+      },
+      {
+        "frame": 501,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムBに 22のダメージ！",
+          "スライムBを たおした！"
+        ],
+        "display_character_counts": [
+          15,
+          15,
+          12
+        ]
+      },
+      {
+        "frame": 551,
+        "until_next_change_frames": 10,
+        "lines": [
+          "ああああは ギラを となえた！"
+        ],
+        "display_character_counts": [
+          15
+        ]
+      },
+      {
+        "frame": 561,
+        "until_next_change_frames": 65,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムCに 16のダメージ！"
+        ],
+        "display_character_counts": [
+          15,
+          15
+        ]
+      },
+      {
+        "frame": 626,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああは ギラを となえた！",
+          "スライムCに 16のダメージ！",
+          "スライムCを たおした！"
+        ],
+        "display_character_counts": [
+          15,
+          15,
+          12
+        ]
+      },
+      {
+        "frame": 709,
+        "until_next_change_frames": 67,
+        "lines": [
+          "スライムを やっつけた！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 826,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああは",
+          "12ポイントの けいけんちをかくとく！",
+          "6ゴールドを てにいれた！"
+        ],
+        "display_character_counts": [
+          5,
+          19,
+          13
+        ]
+      }
+    ],
+    "hoimi": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 35,
+        "lines": [
+          "ああ",
+          "たた  メラ     ホイミ    3ひき",
+          "じゅ",
+          "にげ  ギラ",
+          "どう"
+        ],
+        "display_character_counts": [
+          2,
+          21,
+          2,
+          6,
+          2
+        ]
+      },
+      {
+        "frame": 36,
+        "until_next_change_frames": 32,
+        "lines": [
+          "ああ",
+          "たた  メラ     ホイミ  ああああ",
+          "じゅ",
+          "にげ  ギラ",
+          "どう"
+        ],
+        "display_character_counts": [
+          2,
+          20,
+          2,
+          6,
+          2
+        ]
+      },
+      {
+        "frame": 95,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムAの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 151,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムAの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 252,
+        "until_next_change_frames": 55,
+        "lines": [
+          "ああああは ホイミを となえた！"
+        ],
+        "display_character_counts": [
+          16
+        ]
+      },
+      {
+        "frame": 307,
+        "until_next_change_frames": 55,
+        "lines": [
+          "ああああは ホイミを となえた！",
+          "ああああの きずが かいふくした！"
+        ],
+        "display_character_counts": [
+          16,
+          17
+        ]
+      },
+      {
+        "frame": 384,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムCの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 440,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムCの こうげき！",
+          "ああああは 2のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 522,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムBの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 578,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムBの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 673,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "じゅもん",
+          "にげる",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          4,
+          3,
+          3
+        ]
+      }
+    ],
+    "rariho": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 34,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "じゅもん",
+          "にげる",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "frame": 39,
+        "until_next_change_frames": 30,
+        "lines": [
+          "ああ",
+          "たた                3ひき",
+          "じゅ",
+          "にげ",
+          "どう         ラりホー"
+        ],
+        "display_character_counts": [
+          2,
+          21,
+          2,
+          2,
+          15
+        ]
+      },
+      {
+        "frame": 69,
+        "until_next_change_frames": 33,
+        "lines": [
+          "ああ",
+          "たた      スライム    ー 3ひき",
+          "じゅ",
+          "にげ",
+          "どう         ラりホー"
+        ],
+        "display_character_counts": [
+          2,
+          21,
+          2,
+          2,
+          15
+        ]
+      },
+      {
+        "frame": 129,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムAの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 185,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムAの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 286,
+        "until_next_change_frames": 59,
+        "lines": [
+          "ああああは ラりホーを となえた！"
+        ],
+        "display_character_counts": [
+          17
+        ]
+      },
+      {
+        "frame": 345,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああは ラりホーを となえた！",
+          "スライムAを ねむらせた！"
+        ],
+        "display_character_counts": [
+          17,
+          13
+        ]
+      },
+      {
+        "frame": 394,
+        "until_next_change_frames": 10,
+        "lines": [
+          "ああああは ラりホーを となえた！"
+        ],
+        "display_character_counts": [
+          17
+        ]
+      },
+      {
+        "frame": 404,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああは ラりホーを となえた！",
+          "スライムBを ねむらせた！"
+        ],
+        "display_character_counts": [
+          17,
+          13
+        ]
+      },
+      {
+        "frame": 453,
+        "until_next_change_frames": 10,
+        "lines": [
+          "ああああは ラりホーを となえた！"
+        ],
+        "display_character_counts": [
+          17
+        ]
+      },
+      {
+        "frame": 463,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああは ラりホーを となえた！",
+          "スライムCを ねむらせた！"
+        ],
+        "display_character_counts": [
+          17,
+          13
+        ]
+      },
+      {
+        "frame": 536,
+        "until_next_change_frames": 50,
+        "lines": [
+          "スライムCは めをさました！"
+        ],
+        "display_character_counts": [
+          14
+        ]
+      },
+      {
+        "frame": 609,
+        "until_next_change_frames": 49,
+        "lines": [
+          "スライムBは ねむっている。"
+        ],
+        "display_character_counts": [
+          14
+        ]
+      },
+      {
+        "frame": 697,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "じゅもん",
+          "にげる",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          4,
+          3,
+          3
+        ]
+      }
+    ],
+    "critical": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 36,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 64,
+        "until_next_change_frames": 52,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 116,
+        "until_next_change_frames": 56,
+        "lines": [
+          "ああああの こうげき！",
+          "かいしんの いちげき！"
+        ],
+        "display_character_counts": [
+          11,
+          11
+        ]
+      },
+      {
+        "frame": 172,
+        "until_next_change_frames": 71,
+        "lines": [
+          "ああああの こうげき！",
+          "かいしんの いちげき！",
+          "おおがらすに 21のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          11,
+          15
+        ]
+      },
+      {
+        "frame": 243,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああの こうげき！",
+          "かいしんの いちげき！",
+          "おおがらすに 21のダメージ！",
+          "おおがらすを たおした！"
+        ],
+        "display_character_counts": [
+          11,
+          11,
+          15,
+          12
+        ]
+      },
+      {
+        "frame": 314,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 370,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 469,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 1ひき",
+          "にげる",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          3,
+          4,
+          3
+        ]
+      }
+    ],
+    "zero-damage": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 38,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "にげる",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 66,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムAの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 122,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムAの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 204,
+        "until_next_change_frames": 54,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 262,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああの こうげき！",
+          "ミス！",
+          "スライムCから ダメージをうばえない！"
+        ],
+        "display_character_counts": [
+          11,
+          3,
+          19
+        ]
+      },
+      {
+        "frame": 333,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムCの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 389,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムCの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 471,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムBの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 527,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムBの こうげき！",
+          "ああああは 2のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 627,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 3ひき",
+          "にげる",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          3,
+          4,
+          3
+        ]
+      }
+    ],
+    "miss-30": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 67,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 95,
+        "until_next_change_frames": 57,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 152,
+        "until_next_change_frames": 63,
+        "lines": [
+          "ああああの こうげき！",
+          "おおがらすに 6のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          14
+        ]
+      },
+      {
+        "frame": 237,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 293,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 375,
+        "until_next_change_frames": 53,
+        "lines": [
+          "おおがらすの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 428,
+        "until_next_change_frames": 50,
+        "lines": [
+          "おおがらすの こうげき！",
+          "ああああは すばやく みをかわした！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 519,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      }
+    ],
+    "flee": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 34,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 63,
+        "until_next_change_frames": 144,
+        "lines": [
+          "ああああは にげだした！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 359,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "H 17",
+          "ゆ  1"
+        ],
+        "display_character_counts": [
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "flee-16": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 79,
+        "until_next_change_frames": 54,
+        "lines": [
+          "ああああは にげだした！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 133,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああは にげだした！",
+          "しかし まわりこまれてしまった！"
+        ],
+        "display_character_counts": [
+          12,
+          16
+        ]
+      },
+      {
+        "frame": 210,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 266,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 348,
+        "until_next_change_frames": 56,
+        "lines": [
+          "おおがらすの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 404,
+        "until_next_change_frames": 60,
+        "lines": [
+          "おおがらすの こうげき！",
+          "ああああは 2のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 500,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 35,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 63,
+        "until_next_change_frames": 56,
+        "lines": [
+          "おおがらすの こうげき！"
+        ],
+        "display_character_counts": [
+          12
+        ]
+      },
+      {
+        "frame": 119,
+        "until_next_change_frames": 60,
+        "lines": [
+          "おおがらすの こうげき！",
+          "ああああは 2のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          12,
+          18
+        ]
+      },
+      {
+        "frame": 201,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 257,
+        "until_next_change_frames": 60,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 339,
+        "until_next_change_frames": 56,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 395,
+        "until_next_change_frames": 70,
+        "lines": [
+          "ああああの こうげき！",
+          "おおがらすに 8のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          14
+        ]
+      },
+      {
+        "frame": 465,
+        "until_next_change_frames": 50,
+        "lines": [
+          "ああああの こうげき！",
+          "おおがらすに 8のダメージ！",
+          "おおがらすを たおした！"
+        ],
+        "display_character_counts": [
+          11,
+          14,
+          12
+        ]
+      },
+      {
+        "frame": 552,
+        "until_next_change_frames": 218,
+        "lines": [
+          "ああああ",
+          "たたかう    スライム    ー 1ひき",
+          "にげる",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 797,
+        "until_next_change_frames": 56,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 853,
+        "until_next_change_frames": 64,
+        "lines": [
+          "ああああの こうげき！",
+          "スライムに 10のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          14
+        ]
+      },
+      {
+        "frame": 917,
+        "until_next_change_frames": 49,
+        "lines": [
+          "ああああの こうげき！",
+          "スライムに 10のダメージ！",
+          "スライムを たおした！"
+        ],
+        "display_character_counts": [
+          11,
+          14,
+          11
+        ]
+      },
+      {
+        "frame": 998,
+        "until_next_change_frames": 68,
+        "lines": [
+          "まものたちを やっつけた！"
+        ],
+        "display_character_counts": [
+          13
+        ]
+      },
+      {
+        "frame": 1115,
+        "until_next_change_frames": 394,
+        "lines": [
+          "ああああは",
+          "9ポイントの けいけんちをかくとく！",
+          "4ゴールドを てにいれた！"
+        ],
+        "display_character_counts": [
+          5,
+          18,
+          13
+        ]
+      },
+      {
+        "frame": 1662,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああ",
+          "H 11",
+          "ゆ  1"
+        ],
+        "display_character_counts": [
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "death": [
+      {
+        "frame": 1,
+        "until_next_change_frames": 36,
+        "lines": [
+          "ああああ",
+          "たたかう    おおがらす   ー 1ひき",
+          "にげる     スライム    ー 1ひき",
+          "ぼうぎょ",
+          "どうぐ"
+        ],
+        "display_character_counts": [
+          4,
+          21,
+          21,
+          4,
+          3
+        ]
+      },
+      {
+        "frame": 64,
+        "until_next_change_frames": 56,
+        "lines": [
+          "ああああの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 120,
+        "until_next_change_frames": 63,
+        "lines": [
+          "ああああの こうげき！",
+          "おおがらすに 7のダメージ！"
+        ],
+        "display_character_counts": [
+          11,
+          14
+        ]
+      },
+      {
+        "frame": 205,
+        "until_next_change_frames": 56,
+        "lines": [
+          "スライムの こうげき！"
+        ],
+        "display_character_counts": [
+          11
+        ]
+      },
+      {
+        "frame": 261,
+        "until_next_change_frames": 62,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！"
+        ],
+        "display_character_counts": [
+          11,
+          18
+        ]
+      },
+      {
+        "frame": 323,
+        "until_next_change_frames": 54,
+        "lines": [
+          "スライムの こうげき！",
+          "ああああは 1のダメージをうけた！！",
+          "ああああは しんでしまった！"
+        ],
+        "display_character_counts": [
+          11,
+          18,
+          14
+        ]
+      },
+      {
+        "frame": 404,
+        "until_next_change_frames": null,
+        "lines": [
+          "ああああは しんでしまった！"
+        ],
+        "display_character_counts": [
+          14
+        ]
+      }
+    ]
+  }
+}

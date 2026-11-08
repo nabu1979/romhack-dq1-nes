@@ -1,0 +1,282 @@
+[
+  {
+    "id": "000",
+    "pointer": "0000",
+    "file_offset": "0A010",
+    "raw_hex": "fd 23 5f 2b 36 c4 15 19 fe fb ff",
+    "decoded": "{ENEMY}は めをさました\\n<WAIT><FF>"
+  },
+  {
+    "id": "001",
+    "pointer": "000B",
+    "file_offset": "0A01B",
+    "raw_hex": "b2 23 5f 15 1f 28 15 19 fc",
+    "decoded": "あなたは しにました<FC>"
+  },
+  {
+    "id": "030",
+    "pointer": "03CA",
+    "file_offset": "0A3DA",
+    "raw_hex": "f2 23 5f fd 22 fe b1 36 5f 1d 1e 0d 19 61 fc",
+    "decoded": "{HERO}は {ENEMY}の\\nじゅもんを となえた！<FC>"
+  },
+  {
+    "id": "031",
+    "pointer": "03D9",
+    "file_offset": "0A3E9",
+    "raw_hex": "f2 23 5f b3 5f b1 36 fe 1b 0f 0d 1e 0b 4f fc",
+    "decoded": "{HERO}は まだ じゅもんを\\nつかえない。<FC>"
+  },
+  {
+    "id": "0E2",
+    "pointer": "166F",
+    "file_offset": "0B67F",
+    "raw_hex": "fd d7 5f c8 19 61 fc",
+    "decoded": "{ENEMY}が あらわれた！<FC>"
+  },
+  {
+    "id": "0E3",
+    "pointer": "1676",
+    "file_offset": "0B686",
+    "raw_hex": "5f fd 23 5f 1f da e1 15 19 61 fc",
+    "decoded": " {ENEMY}は にげだした！<FC>"
+  },
+  {
+    "id": "0E4",
+    "pointer": "1681",
+    "file_offset": "0B691",
+    "raw_hex": "f2 d7 5f 29 d7 28 0d 32 2f 31 5f 23 2d 11 fe fd 23 5f 0e 18 0b 0f 0f 38 1c 10 19 fe fb ff",
+    "decoded": "{HERO}が みがまえるより はやく\\n{ENEMY}は おそいかかってきた\\n<WAIT><FF>"
+  },
+  {
+    "id": "0E5",
+    "pointer": "169F",
+    "file_offset": "0B6AF",
+    "raw_hex": "f2 22 5f 13 0c da 10 61 fc",
+    "decoded": "{HERO}の こうげき！<FC>"
+  },
+  {
+    "id": "0E6",
+    "pointer": "16A8",
+    "file_offset": "0B6B8",
+    "raw_hex": "fd 1f 5f f3 00 00 49 f9 4a 46 6b 22 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 19 61 fe fb ff",
+    "decoded": "{ENEMY}に {NUM:0000}ポイントの\\nダメージを あたえた！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0E7",
+    "pointer": "16C5",
+    "file_offset": "0B6D5",
+    "raw_hex": "68 69 61 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 30 33 1e 0b 61 fe fb ff",
+    "decoded": "ミス！\\nダメージを あたえられない！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0E8",
+    "pointer": "16DC",
+    "file_offset": "0B6EC",
+    "raw_hex": "45 4b 46 42 60 fc",
+    "decoded": "コマンド？<FC>"
+  },
+  {
+    "id": "0E9",
+    "pointer": "16E2",
+    "file_offset": "0B6F2",
+    "raw_hex": "18 33 23 5f 19 19 0f 0b 1f 5f 1b 0f 0d 1e 0b 61 fe fb ff",
+    "decoded": "それは たたかいに つかえない！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0EA",
+    "pointer": "16F5",
+    "file_offset": "0B705",
+    "raw_hex": "b0 5f b1 23 fe 25 0c dd 13 28 33 1c 0b 32 61 fe fb ff",
+    "decoded": "しかし じゅもんは\\nふうじこまれている！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0EB",
+    "pointer": "1707",
+    "file_offset": "0B717",
+    "raw_hex": "b0 5f b1 23 5f 10 0f 1e 0f 38 19 61 fe fb ff",
+    "decoded": "しかし じゅもんは きかなかった！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0EC",
+    "pointer": "1716",
+    "file_offset": "0B726",
+    "raw_hex": "fd 36 5f 21 2a 30 17 19 61 fe fb ff",
+    "decoded": "{ENEMY}を ねむらせた！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0ED",
+    "pointer": "1722",
+    "file_offset": "0B732",
+    "raw_hex": "fd 22 5f b1 36 fe 25 0c dd 13 2b 19 61 fe fb ff",
+    "decoded": "{ENEMY}の じゅもんを\\nふうじこめた！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0EE",
+    "pointer": "1732",
+    "file_offset": "0B742",
+    "raw_hex": "fd 36 5f 19 0e 15 19 61 fc",
+    "decoded": "{ENEMY}を たおした！<FC>"
+  },
+  {
+    "id": "0EF",
+    "pointer": "173B",
+    "file_offset": "0B74B",
+    "raw_hex": "12 0b 12 37 1a 5f f3 00 00 49 f9 4a 46 6b 0f 11 1d 11 fc",
+    "decoded": "けいけんち {NUM:0000}ポイントかくとく<FC>"
+  },
+  {
+    "id": "0F0",
+    "pointer": "174E",
+    "file_offset": "0B75E",
+    "raw_hex": "f3 00 00 45 f8 4e 43 42 36 5f ba 61 fc",
+    "decoded": "{NUM:0000}ゴールドを てにいれた！<FC>"
+  },
+  {
+    "id": "0F1",
+    "pointer": "175B",
+    "file_offset": "0B76B",
+    "raw_hex": "57 f2 23 5f 8a d7 5f 0a d7 38 19 61 fe 57 ff",
+    "decoded": "[KEY]{HERO}は レべルが あがった！\\n[KEY]<FF>"
+  },
+  {
+    "id": "0F2",
+    "pointer": "176A",
+    "file_offset": "0B77A",
+    "raw_hex": "b1 36 5f 01 1b 5f 0e ea 0d 19 61 fc",
+    "decoded": "じゅもんを 1つ おぼえた！<FC>"
+  },
+  {
+    "id": "0F3",
+    "pointer": "1776",
+    "file_offset": "0B786",
+    "raw_hex": "45 f8 4e 44 4d 23 5f 15 de 0f 1f 5f 2b 36 1d dd 32 6c fe 21 2a 38 1c 15 28 38 19 61 fe fb ff",
+    "decoded": "ゴーレムは しずかに めをとじる…\\nねむってしまった！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0F4",
+    "pointer": "1795",
+    "file_offset": "0B7A5",
+    "raw_hex": "fd 23 5f 0c 33 15 18 0c e1 61 fe fb ff",
+    "decoded": "{ENEMY}は うれしそうだ！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0F5",
+    "pointer": "17A2",
+    "file_offset": "0B7B2",
+    "raw_hex": "f2 23 5f 1f da e1 15 19 61 fe fb ff",
+    "decoded": "{HERO}は にげだした！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0F6",
+    "pointer": "17AE",
+    "file_offset": "0B7BE",
+    "raw_hex": "b0 5f 28 35 31 13 28 33 1c 15 28 38 19 61 fe fb ff",
+    "decoded": "しかし まわりこまれてしまった！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0F7",
+    "pointer": "17BF",
+    "file_offset": "0B7CF",
+    "raw_hex": "f2 23 5f a0 36 5f 1b 0f 38 19 61 fc",
+    "decoded": "{HERO}は やくそうを つかった！<FC>"
+  },
+  {
+    "id": "0F8",
+    "pointer": "17CB",
+    "file_offset": "0B7DB",
+    "raw_hex": "5f fd 23 5f 21 2a 38 1c 0b 32 6c fc",
+    "decoded": " {ENEMY}は ねむっている…<FC>"
+  },
+  {
+    "id": "0F9",
+    "pointer": "17D7",
+    "file_offset": "0B7E7",
+    "raw_hex": "5f fd 22 5f 13 0c da 10 61 fc",
+    "decoded": " {ENEMY}の こうげき！<FC>"
+  },
+  {
+    "id": "0FA",
+    "pointer": "17E1",
+    "file_offset": "0B7F1",
+    "raw_hex": "5f f2 23 5f f3 00 00 49 f9 4a 46 6b 22 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 19 61 fe fb ff",
+    "decoded": " {HERO}は {NUM:0000}ポイントの\\n ダメージを うけた！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0FB",
+    "pointer": "17FF",
+    "file_offset": "0B80F",
+    "raw_hex": "5f 68 69 61 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 1e 0b 61 fe fb ff",
+    "decoded": " ミス！\\n ダメージを うけない！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0FC",
+    "pointer": "1815",
+    "file_offset": "0B825",
+    "raw_hex": "5f fd 23 5f ff",
+    "decoded": " {ENEMY}は <FF>"
+  },
+  {
+    "id": "0FD",
+    "pointer": "181A",
+    "file_offset": "0B82A",
+    "raw_hex": "fd 22 fe 5f b1 36 5f 1d 1e 0d 19 61 fc",
+    "decoded": "{ENEMY}の\\n じゅもんを となえた！<FC>"
+  },
+  {
+    "id": "0FE",
+    "pointer": "1827",
+    "file_offset": "0B837",
+    "raw_hex": "5f f2 22 5f b1 23 fe 5f 25 0c dd 13 28 33 19 61 fe fb ff",
+    "decoded": " {HERO}の じゅもんは\\n ふうじこまれた！\\n<WAIT><FF>"
+  },
+  {
+    "id": "0FF",
+    "pointer": "183A",
+    "file_offset": "0B84A",
+    "raw_hex": "5f fd 23 5f 27 22 0e 36 23 0b 19 61 fc",
+    "decoded": " {ENEMY}は ほのおをはいた！<FC>"
+  },
+  {
+    "id": "104",
+    "pointer": "1AFC",
+    "file_offset": "0BB0C",
+    "raw_hex": "0f 0b 15 37 22 5f 0b 1a da 10 61 61 fe fb ff",
+    "decoded": "かいしんの いちげき！！\\n<WAIT><FF>"
+  },
+  {
+    "id": "106",
+    "pointer": "1B2D",
+    "file_offset": "0BB3D",
+    "raw_hex": "f2 23 5f 21 2a 38 1c 15 28 38 19 61 fe fb ff",
+    "decoded": "{HERO}は ねむってしまった！\\n<WAIT><FF>"
+  },
+  {
+    "id": "107",
+    "pointer": "1B3C",
+    "file_offset": "0BB4C",
+    "raw_hex": "f2 23 5f 21 2a 38 1c 0b 32 6c 6c fe fb ff",
+    "decoded": "{HERO}は ねむっている……\\n<WAIT><FF>"
+  },
+  {
+    "id": "108",
+    "pointer": "1B4A",
+    "file_offset": "0BB5A",
+    "raw_hex": "f2 23 5f 2b 36 c4 15 19 61 fe fb ff",
+    "decoded": "{HERO}は めをさました！\\n<WAIT><FF>"
+  },
+  {
+    "id": "109",
+    "pointer": "1B56",
+    "file_offset": "0BB66",
+    "raw_hex": "5f fd 23 5f 10 de d7 fe 5f 0f 0b 25 11 15 19 61 fe fb ff",
+    "decoded": " {ENEMY}は きずが\\n かいふくした！\\n<WAIT><FF>"
+  },
+  {
+    "id": "10A",
+    "pointer": "1B69",
+    "file_offset": "0BB79",
+    "raw_hex": "fd 23 5f 16 e6 2d 11 fe 29 36 0f 35 15 19 61 fe fb ff",
+    "decoded": "{ENEMY}は すばやく\\nみをかわした！\\n<WAIT><FF>"
+  }
+]

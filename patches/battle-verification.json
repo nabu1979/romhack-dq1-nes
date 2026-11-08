@@ -1,0 +1,2646 @@
+{
+  "emulator_revision": "b8a45d088e922b6abcd87c4eb1b7237919e9d3d2",
+  "limits": "JSNES/debugger fixtures. Not hardware or a complete playthrough. Frame time at nominal 60 Hz. Random draws can differ when display duration changes.",
+  "variants": {
+    "original_fc": {
+      "sha1": "17aa26ecd1197a2cd2b5f02d71aec3342b229d25",
+      "messages": [
+        {
+          "id": "000",
+          "frames": 92,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああは めをさました"
+        },
+        {
+          "id": "001",
+          "frames": 38,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 34,
+          "glyphs": 10,
+          "max_columns": 10,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "あなたは しにました"
+        },
+        {
+          "id": "030",
+          "frames": 95,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 91,
+          "glyphs": 26,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああは ああああああああのじゅもんを となえた！"
+        },
+        {
+          "id": "031",
+          "frames": 77,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 73,
+          "glyphs": 20,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああは まだ じゅもんをつかえない。"
+        },
+        {
+          "id": "0E2",
+          "frames": 62,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああああああが あらわれた！"
+        },
+        {
+          "id": "0E3",
+          "frames": 65,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 61,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": " ああああああああは にげだした！"
+        },
+        {
+          "id": "0E4",
+          "frames": 161,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 124,
+          "glyphs": 36,
+          "max_columns": 19,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああが みがまえるより はやくああああああああは おそいかかってきた"
+        },
+        {
+          "id": "0E5",
+          "frames": 44,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 40,
+          "glyphs": 11,
+          "max_columns": 11,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああの こうげき！"
+        },
+        {
+          "id": "0E6",
+          "frames": 134,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 97,
+          "glyphs": 29,
+          "max_columns": 18,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああに 123ポイントのダメージを あたえた！"
+        },
+        {
+          "id": "0E7",
+          "frames": 92,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 17,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ミス！ダメージを あたえられない！"
+        },
+        {
+          "id": "0E8",
+          "frames": 20,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 16,
+          "glyphs": 5,
+          "max_columns": 5,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "コマンド？"
+        },
+        {
+          "id": "0E9",
+          "frames": 86,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 49,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "それは たたかいに つかえない！"
+        },
+        {
+          "id": "0EA",
+          "frames": 107,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 70,
+          "glyphs": 19,
+          "max_columns": 10,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "しかし じゅもんはふうじこまれている！"
+        },
+        {
+          "id": "0EB",
+          "frames": 95,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "しかし じゅもんは きかなかった！"
+        },
+        {
+          "id": "0EC",
+          "frames": 89,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああを ねむらせた！"
+        },
+        {
+          "id": "0ED",
+          "frames": 116,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 79,
+          "glyphs": 22,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああの じゅもんをふうじこめた！"
+        },
+        {
+          "id": "0EE",
+          "frames": 53,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 49,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああああああを たおした！"
+        },
+        {
+          "id": "0EF",
+          "frames": 59,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "けいけんち 123ポイントかくとく"
+        },
+        {
+          "id": "0F0",
+          "frames": 56,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "123ゴールドを てにいれた！"
+        },
+        {
+          "id": "0F2",
+          "frames": 53,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 49,
+          "glyphs": 14,
+          "max_columns": 14,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "じゅもんを 1つ おぼえた！"
+        },
+        {
+          "id": "0F3",
+          "frames": 125,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 88,
+          "glyphs": 26,
+          "max_columns": 17,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ゴーレムは しずかに めをとじる…ねむってしまった！"
+        },
+        {
+          "id": "0F4",
+          "frames": 95,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああは うれしそうだ！"
+        },
+        {
+          "id": "0F5",
+          "frames": 83,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 46,
+          "glyphs": 12,
+          "max_columns": 12,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは にげだした！"
+        },
+        {
+          "id": "0F6",
+          "frames": 89,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "しかし まわりこまれてしまった！"
+        },
+        {
+          "id": "0F7",
+          "frames": 62,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああは やくそうを つかった！"
+        },
+        {
+          "id": "0F8",
+          "frames": 62,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 18,
+          "max_columns": 18,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": " ああああああああは ねむっている…"
+        },
+        {
+          "id": "0F9",
+          "frames": 59,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": " ああああああああの こうげき！"
+        },
+        {
+          "id": "0FA",
+          "frames": 125,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 88,
+          "glyphs": 26,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ああああは 123ポイントの ダメージを うけた！"
+        },
+        {
+          "id": "0FB",
+          "frames": 89,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 16,
+          "max_columns": 12,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ミス！ ダメージを うけない！"
+        },
+        {
+          "id": "0FC",
+          "frames": 41,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 37,
+          "glyphs": 11,
+          "max_columns": 11,
+          "line_breaks": 0,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": " ああああああああは "
+        },
+        {
+          "id": "0FD",
+          "frames": 77,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 73,
+          "glyphs": 21,
+          "max_columns": 12,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああああああの じゅもんを となえた！"
+        },
+        {
+          "id": "0FE",
+          "frames": 113,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 76,
+          "glyphs": 21,
+          "max_columns": 12,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ああああの じゅもんは ふうじこまれた！"
+        },
+        {
+          "id": "0FF",
+          "frames": 65,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 61,
+          "glyphs": 19,
+          "max_columns": 19,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": " ああああああああは ほのおをはいた！"
+        },
+        {
+          "id": "104",
+          "frames": 77,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 40,
+          "glyphs": 12,
+          "max_columns": 12,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "かいしんの いちげき！！"
+        },
+        {
+          "id": "106",
+          "frames": 86,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 49,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは ねむってしまった！"
+        },
+        {
+          "id": "107",
+          "frames": 83,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 46,
+          "glyphs": 14,
+          "max_columns": 14,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは ねむっている……"
+        },
+        {
+          "id": "108",
+          "frames": 83,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 46,
+          "glyphs": 13,
+          "max_columns": 13,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは めをさました！"
+        },
+        {
+          "id": "109",
+          "frames": 116,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 79,
+          "glyphs": 22,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ああああああああは きずが かいふくした！"
+        },
+        {
+          "id": "10A",
+          "frames": 110,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 73,
+          "glyphs": 21,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああは すばやくみをかわした！"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "normal_attack",
+          "frames": 472,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "e5"
+            },
+            {
+              "frame": 77,
+              "id": "e6"
+            },
+            {
+              "frame": 209,
+              "id": "f9"
+            },
+            {
+              "frame": 295,
+              "id": "fa"
+            },
+            {
+              "frame": 444,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "miss",
+          "frames": 362,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "e7"
+            },
+            {
+              "frame": 99,
+              "id": "f9"
+            },
+            {
+              "frame": 185,
+              "id": "fa"
+            },
+            {
+              "frame": 334,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "dodge",
+          "frames": 368,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "10a"
+            },
+            {
+              "frame": 105,
+              "id": "f9"
+            },
+            {
+              "frame": 191,
+              "id": "fa"
+            },
+            {
+              "frame": 340,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "critical",
+          "frames": 414,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "104"
+            },
+            {
+              "frame": 106,
+              "id": "e6"
+            },
+            {
+              "frame": 238,
+              "id": "ee"
+            },
+            {
+              "frame": 287,
+              "id": "ef"
+            },
+            {
+              "frame": 347,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_attack",
+          "frames": 255,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "f9"
+            },
+            {
+              "frame": 78,
+              "id": "fa"
+            },
+            {
+              "frame": 227,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_miss",
+          "frames": 131,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fb"
+            },
+            {
+              "frame": 103,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "gira",
+          "frames": 472,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 164,
+              "id": "e6"
+            },
+            {
+              "frame": 296,
+              "id": "ee"
+            },
+            {
+              "frame": 345,
+              "id": "ef"
+            },
+            {
+              "frame": 405,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "hoimi",
+          "frames": 408,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 145,
+              "id": "f9"
+            },
+            {
+              "frame": 231,
+              "id": "fa"
+            },
+            {
+              "frame": 380,
+              "id": "e8"
+            }
+          ],
+          "hp": 13,
+          "mp": 96,
+          "key_waits": 0
+        },
+        {
+          "name": "rariho",
+          "frames": 316,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 140,
+              "id": "ec"
+            },
+            {
+              "frame": 224,
+              "id": "f8"
+            },
+            {
+              "frame": 288,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "mahoton",
+          "frames": 508,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 143,
+              "id": "eb"
+            },
+            {
+              "frame": 245,
+              "id": "f9"
+            },
+            {
+              "frame": 331,
+              "id": "fa"
+            },
+            {
+              "frame": 480,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_gira",
+          "frames": 349,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 169,
+              "id": "fa"
+            },
+            {
+              "frame": 321,
+              "id": "e8"
+            }
+          ],
+          "hp": 90,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_sleep",
+          "frames": 1329,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 143,
+              "id": "106"
+            },
+            {
+              "frame": 236,
+              "id": "107"
+            },
+            {
+              "frame": 326,
+              "id": "f9"
+            },
+            {
+              "frame": 412,
+              "id": "fa"
+            },
+            {
+              "frame": 561,
+              "id": "107"
+            },
+            {
+              "frame": 651,
+              "id": "f9"
+            },
+            {
+              "frame": 737,
+              "id": "fa"
+            },
+            {
+              "frame": 886,
+              "id": "107"
+            },
+            {
+              "frame": 976,
+              "id": "f9"
+            },
+            {
+              "frame": 1062,
+              "id": "fa"
+            },
+            {
+              "frame": 1211,
+              "id": "108"
+            },
+            {
+              "frame": 1301,
+              "id": "e8"
+            }
+          ],
+          "hp": 251,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_heal",
+          "frames": 294,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 140,
+              "id": "109"
+            },
+            {
+              "frame": 266,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "breath",
+          "frames": 264,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ff"
+            },
+            {
+              "frame": 84,
+              "id": "fa"
+            },
+            {
+              "frame": 236,
+              "id": "e8"
+            }
+          ],
+          "hp": 77,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "victory",
+          "frames": 168,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ee"
+            },
+            {
+              "frame": 41,
+              "id": "ef"
+            },
+            {
+              "frame": 101,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_success",
+          "frames": 88,
+          "end": "ec5a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_fail",
+          "frames": 445,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            },
+            {
+              "frame": 86,
+              "id": "f6"
+            },
+            {
+              "frame": 182,
+              "id": "f9"
+            },
+            {
+              "frame": 268,
+              "id": "fa"
+            },
+            {
+              "frame": 417,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "death",
+          "frames": 499,
+          "end": "ebcf",
+          "messages": [
+            {
+              "frame": 32,
+              "id": "fa"
+            },
+            {
+              "frame": 453,
+              "id": "1"
+            }
+          ],
+          "hp": 0,
+          "mp": 0,
+          "key_waits": 0
+        }
+      ],
+      "field_spell_glyphs": [
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          35,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          34,
+          0
+        ],
+        [
+          21,
+          248
+        ],
+        [
+          58,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "death_input_continues": true,
+      "normal_button_presses": 2
+    },
+    "before": {
+      "sha1": "b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1",
+      "messages": [
+        {
+          "id": "0E6",
+          "frames": 134,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 97,
+          "glyphs": 29,
+          "max_columns": 18,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああに 123ポイントのダメージを あたえた！"
+        },
+        {
+          "id": "0FA",
+          "frames": 125,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 88,
+          "glyphs": 26,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ああああは 123ポイントの ダメージを うけた！"
+        },
+        {
+          "id": "0E7",
+          "frames": 92,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 17,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ミス！ダメージを あたえられない！"
+        },
+        {
+          "id": "0FB",
+          "frames": 89,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 16,
+          "max_columns": 12,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ミス！ ダメージを うけない！"
+        },
+        {
+          "id": "030",
+          "frames": 95,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 91,
+          "glyphs": 26,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああは ああああああああのじゅもんを となえた！"
+        },
+        {
+          "id": "0FD",
+          "frames": 77,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 73,
+          "glyphs": 21,
+          "max_columns": 12,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああああああの じゅもんを となえた！"
+        },
+        {
+          "id": "0EF",
+          "frames": 59,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 55,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "けいけんち 123ポイントかくとく"
+        },
+        {
+          "id": "0F0",
+          "frames": 56,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "123ゴールドを てにいれた！"
+        },
+        {
+          "id": "0F6",
+          "frames": 89,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 52,
+          "glyphs": 16,
+          "max_columns": 16,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "しかし まわりこまれてしまった！"
+        },
+        {
+          "id": "10A",
+          "frames": 110,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 73,
+          "glyphs": 21,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああは すばやくみをかわした！"
+        },
+        {
+          "id": "109",
+          "frames": 116,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 79,
+          "glyphs": 22,
+          "max_columns": 14,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": " ああああああああは きずが かいふくした！"
+        },
+        {
+          "id": "0EB",
+          "frames": 95,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 58,
+          "glyphs": 17,
+          "max_columns": 17,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "しかし じゅもんは きかなかった！"
+        },
+        {
+          "id": "106",
+          "frames": 86,
+          "first_glyph_frame": 4,
+          "last_glyph_frame": 49,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは ねむってしまった！"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "normal_attack",
+          "frames": 472,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "e5"
+            },
+            {
+              "frame": 77,
+              "id": "e6"
+            },
+            {
+              "frame": 209,
+              "id": "f9"
+            },
+            {
+              "frame": 295,
+              "id": "fa"
+            },
+            {
+              "frame": 444,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "miss",
+          "frames": 362,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "e7"
+            },
+            {
+              "frame": 99,
+              "id": "f9"
+            },
+            {
+              "frame": 185,
+              "id": "fa"
+            },
+            {
+              "frame": 334,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "dodge",
+          "frames": 368,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "10a"
+            },
+            {
+              "frame": 105,
+              "id": "f9"
+            },
+            {
+              "frame": 191,
+              "id": "fa"
+            },
+            {
+              "frame": 340,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "critical",
+          "frames": 414,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "104"
+            },
+            {
+              "frame": 106,
+              "id": "e6"
+            },
+            {
+              "frame": 238,
+              "id": "ee"
+            },
+            {
+              "frame": 287,
+              "id": "ef"
+            },
+            {
+              "frame": 347,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_attack",
+          "frames": 255,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "f9"
+            },
+            {
+              "frame": 78,
+              "id": "fa"
+            },
+            {
+              "frame": 227,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_miss",
+          "frames": 131,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fb"
+            },
+            {
+              "frame": 103,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "gira",
+          "frames": 475,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 164,
+              "id": "e6"
+            },
+            {
+              "frame": 299,
+              "id": "ee"
+            },
+            {
+              "frame": 348,
+              "id": "ef"
+            },
+            {
+              "frame": 408,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "hoimi",
+          "frames": 408,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 145,
+              "id": "f9"
+            },
+            {
+              "frame": 231,
+              "id": "fa"
+            },
+            {
+              "frame": 380,
+              "id": "e8"
+            }
+          ],
+          "hp": 13,
+          "mp": 96,
+          "key_waits": 0
+        },
+        {
+          "name": "rariho",
+          "frames": 316,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 140,
+              "id": "ec"
+            },
+            {
+              "frame": 224,
+              "id": "f8"
+            },
+            {
+              "frame": 288,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "mahoton",
+          "frames": 508,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 143,
+              "id": "eb"
+            },
+            {
+              "frame": 245,
+              "id": "f9"
+            },
+            {
+              "frame": 331,
+              "id": "fa"
+            },
+            {
+              "frame": 480,
+              "id": "e8"
+            }
+          ],
+          "hp": 13,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_gira",
+          "frames": 346,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 169,
+              "id": "fa"
+            },
+            {
+              "frame": 318,
+              "id": "e8"
+            }
+          ],
+          "hp": 92,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_sleep",
+          "frames": 2304,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 143,
+              "id": "106"
+            },
+            {
+              "frame": 236,
+              "id": "107"
+            },
+            {
+              "frame": 326,
+              "id": "f9"
+            },
+            {
+              "frame": 412,
+              "id": "fa"
+            },
+            {
+              "frame": 561,
+              "id": "107"
+            },
+            {
+              "frame": 651,
+              "id": "f9"
+            },
+            {
+              "frame": 737,
+              "id": "fa"
+            },
+            {
+              "frame": 886,
+              "id": "107"
+            },
+            {
+              "frame": 976,
+              "id": "f9"
+            },
+            {
+              "frame": 1062,
+              "id": "fa"
+            },
+            {
+              "frame": 1211,
+              "id": "107"
+            },
+            {
+              "frame": 1301,
+              "id": "f9"
+            },
+            {
+              "frame": 1387,
+              "id": "fa"
+            },
+            {
+              "frame": 1536,
+              "id": "107"
+            },
+            {
+              "frame": 1626,
+              "id": "f9"
+            },
+            {
+              "frame": 1712,
+              "id": "fa"
+            },
+            {
+              "frame": 1861,
+              "id": "107"
+            },
+            {
+              "frame": 1951,
+              "id": "f9"
+            },
+            {
+              "frame": 2037,
+              "id": "fa"
+            },
+            {
+              "frame": 2186,
+              "id": "108"
+            },
+            {
+              "frame": 2276,
+              "id": "e8"
+            }
+          ],
+          "hp": 249,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_heal",
+          "frames": 294,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 140,
+              "id": "109"
+            },
+            {
+              "frame": 266,
+              "id": "e8"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "breath",
+          "frames": 264,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ff"
+            },
+            {
+              "frame": 84,
+              "id": "fa"
+            },
+            {
+              "frame": 236,
+              "id": "e8"
+            }
+          ],
+          "hp": 79,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "victory",
+          "frames": 168,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ee"
+            },
+            {
+              "frame": 41,
+              "id": "ef"
+            },
+            {
+              "frame": 101,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_success",
+          "frames": 88,
+          "end": "ec5a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_fail",
+          "frames": 445,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            },
+            {
+              "frame": 86,
+              "id": "f6"
+            },
+            {
+              "frame": 182,
+              "id": "f9"
+            },
+            {
+              "frame": 268,
+              "id": "fa"
+            },
+            {
+              "frame": 417,
+              "id": "e8"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "death",
+          "frames": 499,
+          "end": "ebcf",
+          "messages": [
+            {
+              "frame": 32,
+              "id": "fa"
+            },
+            {
+              "frame": 453,
+              "id": "1"
+            }
+          ],
+          "hp": 0,
+          "mp": 0,
+          "key_waits": 0
+        }
+      ],
+      "field_spell_glyphs": [
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          35,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          34,
+          0
+        ],
+        [
+          21,
+          248
+        ],
+        [
+          58,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "death_input_continues": true,
+      "normal_button_presses": 2
+    },
+    "after": {
+      "sha1": "e3acafa1184b2321c99a02c10fe68b6425daa7bb",
+      "messages": [
+        {
+          "id": "0E6",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 19,
+          "max_columns": 10,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああに123の ダメージ！"
+        },
+        {
+          "id": "0FA",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 15,
+          "max_columns": 10,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああに123の ダメージ！"
+        },
+        {
+          "id": "0E7",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 11,
+          "max_columns": 11,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ミス！ ダメージなし！"
+        },
+        {
+          "id": "0FB",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 11,
+          "max_columns": 11,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ミス！ ダメージなし！"
+        },
+        {
+          "id": "030",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 20,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああは ああああああああをとなえた！"
+        },
+        {
+          "id": "0FD",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 15,
+          "max_columns": 15,
+          "line_breaks": 2,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "ああああああああを となえた！"
+        },
+        {
+          "id": "0EF",
+          "frames": 51,
+          "first_glyph_frame": 5,
+          "last_glyph_frame": 47,
+          "glyphs": 14,
+          "max_columns": 14,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "けいけんち 123 かくとく"
+        },
+        {
+          "id": "0F0",
+          "frames": 45,
+          "first_glyph_frame": 5,
+          "last_glyph_frame": 41,
+          "glyphs": 12,
+          "max_columns": 12,
+          "line_breaks": 1,
+          "fixed_waits": 0,
+          "key_waits": 0,
+          "text": "123ゴールド かくとく"
+        },
+        {
+          "id": "0F6",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 8,
+          "max_columns": 8,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "まわりこまれた！"
+        },
+        {
+          "id": "10A",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 16,
+          "max_columns": 9,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああはみをかわした！"
+        },
+        {
+          "id": "109",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 16,
+          "max_columns": 9,
+          "line_breaks": 2,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああああああはかいふくした！"
+        },
+        {
+          "id": "0EB",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 13,
+          "max_columns": 13,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "じゅもんは きかなかった！"
+        },
+        {
+          "id": "106",
+          "frames": 64,
+          "first_glyph_frame": 2,
+          "last_glyph_frame": 2,
+          "glyphs": 11,
+          "max_columns": 11,
+          "line_breaks": 1,
+          "fixed_waits": 1,
+          "key_waits": 0,
+          "text": "ああああは ねむった！"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "normal_attack",
+          "frames": 333,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "e5"
+            },
+            {
+              "frame": 77,
+              "id": "e6"
+            },
+            {
+              "frame": 150,
+              "id": "f9"
+            },
+            {
+              "frame": 236,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "miss",
+          "frames": 238,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "e7"
+            },
+            {
+              "frame": 63,
+              "id": "f9"
+            },
+            {
+              "frame": 141,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "dodge",
+          "frames": 246,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "10a"
+            },
+            {
+              "frame": 63,
+              "id": "f9"
+            },
+            {
+              "frame": 149,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "critical",
+          "frames": 336,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "104"
+            },
+            {
+              "frame": 106,
+              "id": "e6"
+            },
+            {
+              "frame": 179,
+              "id": "ee"
+            },
+            {
+              "frame": 228,
+              "id": "ef"
+            },
+            {
+              "frame": 280,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_attack",
+          "frames": 166,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "f9"
+            },
+            {
+              "frame": 78,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_miss",
+          "frames": 71,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fb"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "gira",
+          "frames": 381,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 142,
+              "id": "e6"
+            },
+            {
+              "frame": 224,
+              "id": "ee"
+            },
+            {
+              "frame": 273,
+              "id": "ef"
+            },
+            {
+              "frame": 325,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "hoimi",
+          "frames": 303,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 120,
+              "id": "f9"
+            },
+            {
+              "frame": 206,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 96,
+          "key_waits": 0
+        },
+        {
+          "name": "rariho",
+          "frames": 261,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 112,
+              "id": "ec"
+            },
+            {
+              "frame": 196,
+              "id": "f8"
+            }
+          ],
+          "hp": 15,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "mahoton",
+          "frames": 367,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "30"
+            },
+            {
+              "frame": 112,
+              "id": "eb"
+            },
+            {
+              "frame": 184,
+              "id": "f9"
+            },
+            {
+              "frame": 270,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 98,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_gira",
+          "frames": 262,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 165,
+              "id": "fa"
+            }
+          ],
+          "hp": 93,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_sleep",
+          "frames": 1112,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 133,
+              "id": "106"
+            },
+            {
+              "frame": 205,
+              "id": "107"
+            },
+            {
+              "frame": 295,
+              "id": "f9"
+            },
+            {
+              "frame": 381,
+              "id": "fa"
+            },
+            {
+              "frame": 477,
+              "id": "107"
+            },
+            {
+              "frame": 567,
+              "id": "f9"
+            },
+            {
+              "frame": 653,
+              "id": "fa"
+            },
+            {
+              "frame": 749,
+              "id": "107"
+            },
+            {
+              "frame": 839,
+              "id": "f9"
+            },
+            {
+              "frame": 925,
+              "id": "fa"
+            },
+            {
+              "frame": 1021,
+              "id": "108"
+            }
+          ],
+          "hp": 252,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "enemy_heal",
+          "frames": 222,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "fc"
+            },
+            {
+              "frame": 28,
+              "id": "fd"
+            },
+            {
+              "frame": 133,
+              "id": "109"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "breath",
+          "frames": 172,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ff"
+            },
+            {
+              "frame": 84,
+              "id": "fa"
+            }
+          ],
+          "hp": 80,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "victory",
+          "frames": 143,
+          "end": "ec54",
+          "messages": [
+            {
+              "frame": 0,
+              "id": "ee"
+            },
+            {
+              "frame": 41,
+              "id": "ef"
+            },
+            {
+              "frame": 85,
+              "id": "f0"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_success",
+          "frames": 88,
+          "end": "ec5a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            }
+          ],
+          "hp": 15,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "escape_fail",
+          "frames": 332,
+          "end": "e43a",
+          "messages": [
+            {
+              "frame": 3,
+              "id": "f5"
+            },
+            {
+              "frame": 86,
+              "id": "f6"
+            },
+            {
+              "frame": 149,
+              "id": "f9"
+            },
+            {
+              "frame": 235,
+              "id": "fa"
+            }
+          ],
+          "hp": 14,
+          "mp": 0,
+          "key_waits": 0
+        },
+        {
+          "name": "death",
+          "frames": 430,
+          "end": "ebcf",
+          "messages": [
+            {
+              "frame": 32,
+              "id": "fa"
+            },
+            {
+              "frame": 384,
+              "id": "1"
+            }
+          ],
+          "hp": 0,
+          "mp": 0,
+          "key_waits": 0
+        }
+      ],
+      "field_spell_glyphs": [
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          35,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          34,
+          0
+        ],
+        [
+          21,
+          248
+        ],
+        [
+          58,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "death_input_continues": true,
+      "normal_button_presses": 2
+    }
+  },
+  "message_savings": [
+    {
+      "id": "0E6",
+      "glyphs_saved": 10,
+      "frames_saved": 70
+    },
+    {
+      "id": "0FA",
+      "glyphs_saved": 11,
+      "frames_saved": 61
+    },
+    {
+      "id": "0E7",
+      "glyphs_saved": 6,
+      "frames_saved": 28
+    },
+    {
+      "id": "0FB",
+      "glyphs_saved": 5,
+      "frames_saved": 25
+    },
+    {
+      "id": "030",
+      "glyphs_saved": 6,
+      "frames_saved": 31
+    },
+    {
+      "id": "0FD",
+      "glyphs_saved": 6,
+      "frames_saved": 13
+    },
+    {
+      "id": "0EF",
+      "glyphs_saved": 3,
+      "frames_saved": 8
+    },
+    {
+      "id": "0F0",
+      "glyphs_saved": 3,
+      "frames_saved": 11
+    },
+    {
+      "id": "0F6",
+      "glyphs_saved": 8,
+      "frames_saved": 25
+    },
+    {
+      "id": "10A",
+      "glyphs_saved": 5,
+      "frames_saved": 46
+    },
+    {
+      "id": "109",
+      "glyphs_saved": 6,
+      "frames_saved": 52
+    },
+    {
+      "id": "0EB",
+      "glyphs_saved": 4,
+      "frames_saved": 31
+    },
+    {
+      "id": "106",
+      "glyphs_saved": 4,
+      "frames_saved": 22
+    }
+  ]
+}

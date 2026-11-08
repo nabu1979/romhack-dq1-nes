@@ -617,3 +617,121 @@ search_or_take:
     JMP $DEEE
 search_chest:
     JMP $DFCE
+
+; Original decoder setup first. Battle-only replacement pointers are ROM-built
+; records at $7500: original CHR address(lo,hi), RAM address(lo,hi), batch flag.
+; A zero original address terminates the table. All registers/flags preserved.
+battle_text:
+    JSR $C58D
+    PHP
+    PHA
+    TXA
+    PHA
+    TYA
+    PHA
+    LDA #$00
+    STA $6806
+    LDA #$3C
+    STA $6807
+    LDA $6805
+    BPL battle_text_done
+    LDX #$00
+battle_text_scan:
+    LDA $7500,X
+    BNE battle_text_compare
+    LDA $7501,X
+    BEQ battle_text_done
+battle_text_compare:
+    LDA $7500,X
+    CMP $DC
+    BNE battle_text_next
+    LDA $7501,X
+    CMP $DD
+    BNE battle_text_next
+    LDA $7502,X
+    STA $99
+    LDA $7503,X
+    STA $9A
+    LDA $7504,X
+    STA $6806
+    JSR $AB9B
+    JMP battle_text_done
+battle_text_next:
+    INX
+    INX
+    INX
+    INX
+    INX
+    BNE battle_text_scan
+battle_text_done:
+    PLA
+    TAY
+    PLA
+    TAX
+    PLA
+    PLP
+    RTS
+
+
+; Batch only the audited replacement strings. Original messages/dictionary,
+; field conversations and input wait instructions keep the original path.
+; The PPU queue holds 64 three-byte writes; reserve room for voiced marks.
+battle_text_step:
+    LDA $6806
+    BEQ battle_text_original_step
+    LDA $9A
+    CMP #$03
+    BEQ battle_text_original_step
+    LDA $04
+    CMP #$90
+    BCC battle_text_ready
+    JSR $AB9B
+battle_text_ready:
+    LDY #$00
+    LDA ($99),Y
+    CMP #$FB
+    BNE battle_text_decode
+    ; Original FB still runs. Add only the remainder of a 60-frame read hold.
+    LDA $E5
+    ASL A
+    ASL A
+    ASL A
+    STA $6807
+    ASL A
+    CLC
+    ADC $6807
+    CLC
+    ADC #$03
+    CMP #$3C
+    BCS battle_text_no_extra
+    STA $6807
+    LDA #$3C
+    SEC
+    SBC $6807
+    JMP battle_text_save_extra
+battle_text_no_extra:
+    LDA #$00
+battle_text_save_extra:
+    STA $6807
+battle_text_decode:
+    JMP $C4D2
+battle_text_original_step:
+    JSR $AB9B
+    JMP $C484
+
+battle_text_finish:
+    LDA $6806
+    BEQ battle_text_finish_original
+    ; Flush final queued glyphs before starting the read hold.
+    JSR $AB9B
+    LDX $6807
+    BEQ battle_text_finish_clear
+battle_text_hold:
+    JSR $AB9B
+    DEX
+    BNE battle_text_hold
+battle_text_finish_clear:
+    LDA #$00
+    STA $6806
+battle_text_finish_original:
+    JMP $C531

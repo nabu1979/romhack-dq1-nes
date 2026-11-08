@@ -63,9 +63,9 @@ NPCは元の`$52,X`のbits 5–6を描画に使う。カウンター内の27配�
 
 ## 成果物
 
-- [IPSパッチ](../patches/dq1-four-directions.ips): 33,534 byte
-- IPS SHA-256: `f78f835f73b522d8cb330167a36cd5d5f7682d63259992fdae8590dd376a2899`
-- 出力ROM SHA-1: `b0cffb59d10e764ed9e0bfacae3c3ca3ef1563d1`
+- [IPSパッチ](../patches/dq1-four-directions.ips): 33,565 byte
+- IPS SHA-256: `7774964608d4e19f5b5839d0f18a25b5bdc14013e4deedcd07c5f1ee9ff15cce`
+- 出力ROM SHA-1: `e3acafa1184b2321c99a02c10fe68b6425daa7bb`
 - ソース: [bootstrap.asm](../src/bootstrap.asm)、[runtime.asm](../src/runtime.asm)、[build_patch.py](../tools/build_patch.py)
 
 元ROMと生成ROM、エミュレータ本体・状態はコミットしない。IPSの適用先・ビルド手順は [README](../README.md) を参照。
@@ -83,3 +83,7 @@ NPCは元の`$52,X`のbits 5–6を描画に使う。カウンター内の27配�
 ## 不具合修正: マップ切替の描画タイミング
 
 CHRデータの1回の転送量を112から80 byteへ減らし、MMC1切替・描画復帰を垂直帰線期間内に収める。3 byteのみ変更し、既存の店主の向きと画像は保持。16経路・112転送ケースの詳細は[原因と検証](map-transitions.md)、現在の測定値は[検証JSON](../patches/transitions-verification.json)を参照。
+
+## 戦闘文章と表示の最適化
+
+原作DQ1/DQ3の実ROM比較に基づき、戦闘限定13文の短縮・コマンド本文の削除・11文の容量制限付きまとめ描画を追加。読取り時間・必要な結果情報・戦闘計算・既存改修は維持する。[実装範囲と全検証](battle-messages.md)を参照。

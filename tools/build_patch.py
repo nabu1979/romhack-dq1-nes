@@ -17,12 +17,12 @@ US_SHA1 = '1ecc63aaac50a9612eaa8b69143858c3e48dd0ae'
 # Deliberately small assembler for the documented source files. Unknown
 # instructions, duplicate labels, or out-of-range branches are hard errors.
 OP = {
-    'LDA': {'imm':0xA9,'zp':0xA5,'zpx':0xB5,'abs':0xAD,'abx':0xBD,'aby':0xB9},
+    'LDA': {'imm':0xA9,'zp':0xA5,'zpx':0xB5,'abs':0xAD,'abx':0xBD,'aby':0xB9,'iny':0xB1},
     'LDX': {'imm':0xA2,'zp':0xA6,'abs':0xAE}, 'LDY': {'imm':0xA0,'zp':0xA4},
     'STA': {'zp':0x85,'abs':0x8D,'abx':0x9D,'aby':0x99,'iny':0x91},
     'STX': {'zp':0x86}, 'AND': {'imm':0x29}, 'ORA': {'imm':0x09,'abs':0x0D},
     'EOR': {'imm':0x49}, 'CPX': {'imm':0xE0}, 'CMP': {'imm':0xC9,'zp':0xC5,'abs':0xCD}, 'BIT': {'abs':0x2C},
-    'ASL': {'acc':0x0A}, 'LSR': {'acc':0x4A}, 'INC': {'zp':0xE6,'abs':0xEE}, 'DEC': {'abs':0xCE}, 'ADC': {'imm':0x69}, 'SBC': {'imm':0xE9,'zp':0xE5,'abs':0xED},
+    'ASL': {'acc':0x0A}, 'LSR': {'acc':0x4A}, 'INC': {'zp':0xE6,'abs':0xEE}, 'DEC': {'abs':0xCE}, 'ADC': {'imm':0x69,'abs':0x6D}, 'SBC': {'imm':0xE9,'zp':0xE5,'abs':0xED},
     'JMP': {'abs':0x4C}, 'JSR': {'abs':0x20},
     'BNE': {'rel':0xD0}, 'BEQ': {'rel':0xF0}, 'BMI': {'rel':0x30}, 'BCC': {'rel':0x90}, 'BCS': {'rel':0xB0}, 'BPL': {'rel':0x10},
     'RTS': {'imp':0x60}, 'PHA': {'imp':0x48}, 'PLA': {'imp':0x68},
@@ -152,6 +152,10 @@ def build(jp, us):
         hooks.append({'cpu':f'{cpu:04X}', 'bytes':len(expected), 'purpose':reason})
     def call(name):
         return b'\x20' + labels[name].to_bytes(2, 'little')
+    patch(0xC46F,'20 8d c5',call('battle_text'),'Battle-only concise message pointers; reuse original decoder')
+    patch(0xC481,'20 9b ab',b'\x4c'+labels['battle_text_step'].to_bytes(2,'little'),'Bounded batch rendering for audited battle text')
+    patch(0xC475,'20 31 c5',call('battle_text_finish'),'Keep a readable 60-frame hold after batched battle messages')
+    patch(0xE436,'20 16 c4 e8',b'\xea'*4,'Omit redundant battle command prompt; menu remains')
     # The original 112-byte CHR read nearly fills NTSC vblank with one CNROM
     # store. Two MMC1 serial selections add enough time to spill into rendering.
     # Keep the original bounded-copy loop and all pointer/length arithmetic;
@@ -211,10 +215,29 @@ def build(jp, us):
             descriptors[left+target*2+1] = descriptors[right+source*2+1] ^ 0x40
     helper[0x1000:0x1400] = descriptors
     helper[0x1400:0x1500] = original_table
+    battle_messages = json.loads((ROOT/'src/battle-messages.json').read_text())
+    if len(battle_messages) > 50:
+        raise ValueError('Battle message pointer table exceeds 256 bytes')
+    cursor = 0x1600
+    for i, entry in enumerate(battle_messages):
+        pointer = int(entry['original_pointer'], 16)
+        original = bytes.fromhex(entry['original_hex'])
+        if jp[0xA010+pointer:0xA010+pointer+len(original)] != original:
+            raise ValueError(f'Battle message signature mismatch {entry["id"]}')
+        replacement = bytes.fromhex(entry['replacement_hex'])
+        if not replacement or replacement[-1] not in (0xFC, 0xFF):
+            raise ValueError('Battle message must have original-engine terminator')
+        if cursor + len(replacement) > 0x2000:
+            raise ValueError('Battle text exceeds reserved RAM image')
+        offset = 0x1500 + 5*i
+        helper[offset:offset+5] = pointer.to_bytes(2,'little') + (0x6000+cursor).to_bytes(2,'little') + bytes([int(entry['batch'])])
+        helper[cursor:cursor+len(replacement)] = replacement
+        entry['replacement_cpu'] = f'{0x6000+cursor:04X}'
+        cursor += len(replacement)
     out.extend(graphics + helper + bytes(16384))
     assert len(out) == 16 + 32768 + 65536
     assert out[0x8010:0x10010] == jp[0x8010:0x10010]
-    manifest = {'counter_facing':counter_facing,'base_sha1':JP_SHA1,'donor_sha1':US_SHA1,'mapper':1,
+    manifest = {'battle_messages':battle_messages,'counter_facing':counter_facing,'base_sha1':JP_SHA1,'donor_sha1':US_SHA1,'mapper':1,
                 'prg_bytes':32768,'chr_bytes':65536,'work_ram_bytes':8192,
                 'battery':False,'bootstrap_bytes':len(boot),'runtime_bytes':len(code),
                 'symbols':{k:f'{v:04X}' for k,v in labels.items()},'hooks':hooks,

@@ -59,6 +59,21 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'signature'):
             builder.apply_counter_facing(bytearray(65552))
 
+    def test_battle_runtime_and_table_bounds(self):
+        import json
+        entries = json.loads((builder.ROOT/'src/battle-messages.json').read_text())
+        self.assertEqual(len(entries),13)
+        self.assertEqual(sum(e['batch'] for e in entries),11)
+        self.assertLessEqual(len(entries),50)
+        self.assertEqual(len({e['original_pointer'] for e in entries}),len(entries))
+        code, labels = builder.assemble((builder.ROOT/'src/runtime.asm').read_text(),0x6000)
+        self.assertLess(len(code),0x7F0)
+        for name in ['battle_text','battle_text_step','battle_text_finish']:
+            self.assertIn(name,labels)
+        self.assertLess(sum(len(bytes.fromhex(e['replacement_hex'])) for e in entries),0xA00)
+        for e in entries:
+            self.assertIn(bytes.fromhex(e['replacement_hex'])[-1],(0xFC,0xFF))
+
     def test_wrong_rom_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'checksum'):
             builder.build(bytes(65552),bytes(81936))

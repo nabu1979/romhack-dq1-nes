@@ -1,0 +1,119 @@
+[
+  {
+    "id": "0E6",
+    "original_pointer": "16A8",
+    "original_hex": "fd 1f 5f f3 00 00 49 f9 4a 46 6b 22 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 19 61 fe fb ff",
+    "original_text": "{ENEMY}に {NUM:0000}ポイントの\\nダメージを あたえた！\\n<WAIT><FF>",
+    "replacement_hex": "fd 1f fe f3 00 00 22 5f 47 f8 3f 4e 48 f8 61 fe fb ff",
+    "replacement_text": "{enemy}に\\n{N}の ダメージ！",
+    "batch": true
+  },
+  {
+    "id": "0FA",
+    "original_pointer": "17E1",
+    "original_hex": "5f f2 23 5f f3 00 00 49 f9 4a 46 6b 22 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 19 61 fe fb ff",
+    "original_text": " {HERO}は {NUM:0000}ポイントの\\n ダメージを うけた！\\n<WAIT><FF>",
+    "replacement_hex": "f2 1f fe f3 00 00 22 5f 47 f8 3f 4e 48 f8 61 fe fb ff",
+    "replacement_text": "{hero}に\\n{N}の ダメージ！",
+    "batch": true
+  },
+  {
+    "id": "0E7",
+    "original_pointer": "16C5",
+    "original_hex": "68 69 61 fe 47 f8 3f 4e 48 f8 36 5f 0a 19 0d 30 33 1e 0b 61 fe fb ff",
+    "original_text": "ミス！\\nダメージを あたえられない！\\n<WAIT><FF>",
+    "replacement_hex": "68 69 61 5f 47 f8 3f 4e 48 f8 1e 15 61 fe fb ff",
+    "replacement_text": "ミス！ ダメージなし！",
+    "batch": true
+  },
+  {
+    "id": "0FB",
+    "original_pointer": "17FF",
+    "original_hex": "5f 68 69 61 fe 5f 47 f8 3f 4e 48 f8 36 5f 0c 12 1e 0b 61 fe fb ff",
+    "original_text": " ミス！\\n ダメージを うけない！\\n<WAIT><FF>",
+    "replacement_hex": "68 69 61 5f 47 f8 3f 4e 48 f8 1e 15 61 fe fb ff",
+    "replacement_text": "ミス！ ダメージなし！",
+    "batch": true
+  },
+  {
+    "id": "030",
+    "original_pointer": "03CA",
+    "original_hex": "f2 23 5f fd 22 fe b1 36 5f 1d 1e 0d 19 61 fc",
+    "original_text": "{HERO}は {ENEMY}の\\nじゅもんを となえた！<FC>",
+    "replacement_hex": "f2 23 5f fd 36 fe 1d 1e 0d 19 61 fc",
+    "replacement_text": "{hero}は {spell}を\\nとなえた！",
+    "batch": true
+  },
+  {
+    "id": "0FD",
+    "original_pointer": "181A",
+    "original_hex": "fd 22 fe 5f b1 36 5f 1d 1e 0d 19 61 fc",
+    "original_text": "{ENEMY}の\\n じゅもんを となえた！<FC>",
+    "replacement_hex": "fe fd 36 5f 1d 1e 0d 19 61 fc",
+    "replacement_text": "\\n{spell}を となえた！",
+    "batch": true
+  },
+  {
+    "id": "0EF",
+    "original_pointer": "173B",
+    "original_hex": "12 0b 12 37 1a 5f f3 00 00 49 f9 4a 46 6b 0f 11 1d 11 fc",
+    "original_text": "けいけんち {NUM:0000}ポイントかくとく<FC>",
+    "replacement_hex": "12 0b 12 37 1a 5f f3 00 00 5f 0f 11 1d 11 fc",
+    "replacement_text": "けいけんち {N} かくとく",
+    "batch": false
+  },
+  {
+    "id": "0F0",
+    "original_pointer": "174E",
+    "original_hex": "f3 00 00 45 f8 4e 43 42 36 5f ba 61 fc",
+    "original_text": "{NUM:0000}ゴールドを てにいれた！<FC>",
+    "replacement_hex": "f3 00 00 45 f8 4e 43 42 5f 0f 11 1d 11 fc",
+    "replacement_text": "{N}ゴールド かくとく",
+    "batch": false
+  },
+  {
+    "id": "0F6",
+    "original_pointer": "17AE",
+    "original_hex": "b0 5f 28 35 31 13 28 33 1c 15 28 38 19 61 fe fb ff",
+    "original_text": "しかし まわりこまれてしまった！\\n<WAIT><FF>",
+    "replacement_hex": "28 35 31 13 28 33 19 61 fe fb ff",
+    "replacement_text": "まわりこまれた！",
+    "batch": true
+  },
+  {
+    "id": "10A",
+    "original_pointer": "1B69",
+    "original_hex": "fd 23 5f 16 e6 2d 11 fe 29 36 0f 35 15 19 61 fe fb ff",
+    "original_text": "{ENEMY}は すばやく\\nみをかわした！\\n<WAIT><FF>",
+    "replacement_hex": "fd 23 fe 29 36 0f 35 15 19 61 fe fb ff",
+    "replacement_text": "{enemy}は\\nみをかわした！",
+    "batch": true
+  },
+  {
+    "id": "109",
+    "original_pointer": "1B56",
+    "original_hex": "5f fd 23 5f 10 de d7 fe 5f 0f 0b 25 11 15 19 61 fe fb ff",
+    "original_text": " {ENEMY}は きずが\\n かいふくした！\\n<WAIT><FF>",
+    "replacement_hex": "fd 23 fe 0f 0b 25 11 15 19 61 fe fb ff",
+    "replacement_text": "{enemy}は\\nかいふくした！",
+    "batch": true
+  },
+  {
+    "id": "0EB",
+    "original_pointer": "1707",
+    "original_hex": "b0 5f b1 23 5f 10 0f 1e 0f 38 19 61 fe fb ff",
+    "original_text": "しかし じゅもんは きかなかった！\\n<WAIT><FF>",
+    "replacement_hex": "b1 23 5f 10 0f 1e 0f 38 19 61 fe fb ff",
+    "replacement_text": "じゅもんは きかなかった！",
+    "batch": true
+  },
+  {
+    "id": "106",
+    "original_pointer": "1B2D",
+    "original_hex": "f2 23 5f 21 2a 38 1c 15 28 38 19 61 fe fb ff",
+    "original_text": "{HERO}は ねむってしまった！\\n<WAIT><FF>",
+    "replacement_hex": "f2 23 5f 21 2a 38 19 61 fe fb ff",
+    "replacement_text": "{hero}は ねむった！",
+    "batch": true
+  }
+]
